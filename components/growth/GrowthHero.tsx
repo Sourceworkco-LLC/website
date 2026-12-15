@@ -5,7 +5,8 @@ import { cta, growthHero } from "@/content/site";
 
 /**
  * Home hero. Type on Obsidian, the interlocking brackets set large as the one
- * graphic element. Keeps the site's single orchestrated reveal on load.
+ * graphic element. The label, headline, and subhead reveal on load; the
+ * buttons and trust line do not animate, so they are usable immediately.
  */
 export function GrowthHero() {
   return (
@@ -29,7 +30,8 @@ export function GrowthHero() {
             {growthHero.subhead}
           </p>
 
-          <div className="reveal reveal-4 mt-10 flex flex-col gap-3 sm:flex-row">
+          {/* No entrance animation: the actions and trust line show on first paint. */}
+          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
             <ActionLink href={cta.audit.href} tone="dark">
               {cta.audit.label}
             </ActionLink>
@@ -38,7 +40,7 @@ export function GrowthHero() {
             </ActionLink>
           </div>
 
-          <p className="reveal reveal-4 mt-6 text-sm text-bone/70">{growthHero.reassurance}</p>
+          <p className="mt-6 text-sm text-bone/70">{growthHero.reassurance}</p>
         </div>
       </Container>
     </section>

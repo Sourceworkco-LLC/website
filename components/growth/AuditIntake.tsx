@@ -26,7 +26,6 @@ export function AuditIntake() {
             </p>
 
             <ul className="mt-10 space-y-3 border-t rule pt-6 text-sm text-obsidian/75">
-              <li>A reply from a real person, not an automated sequence.</li>
               <li>Plain language, no jargon.</li>
               <li>
                 Prefer email? Write to{" "}

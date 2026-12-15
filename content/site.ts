@@ -147,7 +147,7 @@ export const growthServices = [
     slug: "ai-search",
     title: "AI search visibility",
     body: "Be the answer when people ask ChatGPT or Google AI.",
-    includes: ["New search and AI answer pages every month", "Monthly report"],
+    includes: ["New search and AI answer pages every month", "Monthly visibility report"],
   },
   {
     slug: "reviews",
@@ -159,7 +159,7 @@ export const growthServices = [
     slug: "after-hours",
     title: "After-hours call and booking capture",
     body: "Missed calls become booked appointments.",
-    includes: ["Missed-call text back", "After-hours call and booking capture"],
+    includes: ["Missed-call text back", "Calls answered and routed after hours"],
   },
   {
     slug: "social",
