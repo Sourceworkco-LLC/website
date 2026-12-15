@@ -5,8 +5,9 @@ import { HowItWorks } from "@/components/growth/HowItWorks";
 import { Plans } from "@/components/growth/Plans";
 import { Results } from "@/components/growth/Results";
 import { Audiences } from "@/components/growth/Audiences";
+import { Faq } from "@/components/growth/Faq";
 import { AuditIntake } from "@/components/growth/AuditIntake";
-import { growthServices, plans, registration, site } from "@/content/site";
+import { customPlan, faqs, growthServices, plans, registration, site } from "@/content/site";
 
 const title = "Sourcework | Websites, Google and Reviews for Middle Tennessee Businesses";
 const description =
@@ -23,7 +24,8 @@ export const metadata: Metadata = {
 const orgId = `${site.url}/#organization`;
 
 /**
- * Organization, Service, and Offer schema. No telephone property: no phone
+ * Organization, Service, Offer, and FAQPage schema. The custom Offer has no
+ * price: custom work is quoted after scoping. No telephone property: no phone
  * number is published anywhere on this site, structured data included.
  */
 const schema = {
@@ -78,22 +80,41 @@ const schema = {
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "Monthly plans",
-        itemListElement: plans.map((plan) => ({
-          "@type": "Offer",
-          name: `${plan.name} plan`,
-          description: plan.summary,
-          url: `${site.url}/#plans`,
-          seller: { "@id": orgId },
-          availability: "https://schema.org/InStock",
-          priceSpecification: {
-            "@type": "UnitPriceSpecification",
-            minPrice: plan.price,
-            priceCurrency: "USD",
-            unitCode: "MON",
-            referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "MON" },
+        itemListElement: [
+          ...plans.map((plan) => ({
+            "@type": "Offer",
+            name: `${plan.name} plan`,
+            description: plan.summary,
+            url: `${site.url}/#plans`,
+            seller: { "@id": orgId },
+            availability: "https://schema.org/InStock",
+            priceSpecification: {
+              "@type": "UnitPriceSpecification",
+              minPrice: plan.price,
+              priceCurrency: "USD",
+              unitCode: "MON",
+              referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "MON" },
+            },
+          })),
+          {
+            "@type": "Offer",
+            name: "Custom project",
+            description: customPlan.body,
+            url: `${site.url}/#plans`,
+            seller: { "@id": orgId },
+            availability: "https://schema.org/InStock",
           },
-        })),
+        ],
       },
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${site.url}/#faq`,
+      mainEntity: faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.q,
+        acceptedAnswer: { "@type": "Answer", text: faq.a },
+      })),
     },
   ],
 };
@@ -111,6 +132,7 @@ export default function HomePage() {
       <Plans />
       <Results />
       <Audiences />
+      <Faq />
       <AuditIntake />
       <script
         type="application/ld+json"

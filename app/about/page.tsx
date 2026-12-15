@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
 import { Container } from "@/components/Container";
-import { Photo } from "@/components/Photo";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import Image from "next/image";
+import { Mark } from "@/components/Mark";
 import { ClosingCTA } from "@/components/ClosingCTA";
-import { cta, registration, values, site } from "@/content/site";
+import { cta, founder, site } from "@/content/site";
 
 const description =
   "About Sourcework LLC, a Nashville company that helps Middle Tennessee practices and service businesses get found online, and a registered government contractor.";
@@ -14,6 +17,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about" },
   openGraph: { title: `About | ${site.name}`, description, url: "/about" },
 };
+
+/** The headshot slot only renders once the file exists. */
+const hasHeadshot = existsSync(join(process.cwd(), "public", "images", founder.headshot));
 
 export default function AboutPage() {
   return (
@@ -47,12 +53,13 @@ export default function AboutPage() {
               </div>
             </div>
 
+            {/* Brand graphic: the interlocking brackets on Evergreen. */}
             <div className="lg:col-span-5 lg:col-start-8">
-              <Photo
-                slot="aboutQuarry"
-                sizes="(min-width: 1024px) 40vw, 100vw"
-                className="aspect-4/5 w-full"
-              />
+              <div className="relative flex aspect-4/5 w-full items-center justify-center overflow-hidden bg-evergreen text-bone">
+                <Mark className="h-auto w-1/2" />
+                <div aria-hidden="true" className="absolute inset-6 border rule-on-dark" />
+                <p className="label absolute bottom-10 left-10 text-bone/60">Sourcework</p>
+              </div>
             </div>
           </div>
         </Container>
@@ -89,17 +96,11 @@ export default function AboutPage() {
             <div className="lg:col-span-5">
               <p className="label text-stone-ink">Where we are</p>
               <h2 className="heading mt-5 text-[clamp(1.75rem,3.5vw,2.5rem)]">
-                A Nashville company, early and honest about it.
+                A Nashville company, small by design.
               </h2>
             </div>
             <div className="lg:col-span-6 lg:col-start-7">
               <p className="measure text-obsidian/85">
-                Sourcework LLC is registered in Tennessee and active in SAM.gov
-                for all awards, UEI {registration.uei}, CAGE {registration.cage}.
-                We hold no socioeconomic certifications, no contract vehicles,
-                and no federal past performance to date.
-              </p>
-              <p className="measure mt-6 text-obsidian/85">
                 Most of our work today is local growth for {site.region}{" "}
                 businesses: websites, Google presence, AI search visibility,
                 reviews, and after-hours booking. Our government work runs on the
@@ -107,13 +108,30 @@ export default function AboutPage() {
                 and stay accountable through delivery.
               </p>
 
-              <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3 border-t rule pt-6">
-                {values.map((value) => (
-                  <li key={value} className="label text-stone-ink">
-                    {value}
-                  </li>
-                ))}
-              </ul>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      <section className="border-t rule bg-bone py-20 md:py-28" aria-label={founder.heading}>
+        <Container>
+          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+            {hasHeadshot ? (
+              <div className="lg:col-span-4">
+                <div className="relative aspect-4/5 w-full max-w-sm overflow-hidden bg-evergreen">
+                  <Image
+                    src={`/images/${founder.headshot}`}
+                    alt={`${site.contactName}, ${site.contactTitle} of ${site.name}`}
+                    fill
+                    sizes="(min-width: 1024px) 30vw, 90vw"
+                    className="object-cover"
+                  />
+                </div>
+              </div>
+            ) : null}
+            <div className={hasHeadshot ? "lg:col-span-7 lg:col-start-6" : "lg:col-span-8"}>
+              <p className="label text-stone-ink">{founder.heading}</p>
+              <p className="heading mt-6 max-w-3xl text-[clamp(1.25rem,2.4vw,1.75rem)] leading-snug">{founder.body}</p>
             </div>
           </div>
         </Container>

@@ -37,6 +37,8 @@ export function GrowthHero() {
               {cta.howItWorks.label}
             </ActionLink>
           </div>
+
+          <p className="reveal reveal-4 mt-6 text-sm text-bone/70">{growthHero.reassurance}</p>
         </div>
       </Container>
     </section>

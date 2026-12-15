@@ -1,23 +1,29 @@
 "use client";
 
 import { useEffect } from "react";
-import { plans } from "@/content/site";
+import { customPlan, plans } from "@/content/site";
 
 export const AUDIT_PLAN_EVENT = "sourcework:plan";
 
 /** The audit form field the plan name is written into. */
 const FIELD_ID = "audit-help";
 
+/** The sentence written into the field for a plan name or slug. */
+function sentenceFor(plan: string) {
+  const key = plan.toLowerCase();
+  if (key === customPlan.slug) return customPlan.prefill;
+  const match = plans.find((item) => item.slug === key || item.name.toLowerCase() === key);
+  return match ? `I am interested in the ${match.name} plan.` : null;
+}
+
 function fill(plan: string, focus: boolean) {
-  const match = plans.find(
-    (item) => item.name.toLowerCase() === plan.toLowerCase() || item.slug === plan.toLowerCase(),
-  );
-  if (!match) return;
+  const sentence = sentenceFor(plan);
+  if (!sentence) return;
 
   const field = document.getElementById(FIELD_ID) as HTMLTextAreaElement | null;
   if (!field) return;
 
-  field.value = `I am interested in the ${match.name} plan.`;
+  field.value = sentence;
   if (focus) {
     // Wait for the smooth scroll to land before moving focus.
     window.setTimeout(() => {

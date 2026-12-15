@@ -41,9 +41,15 @@ export default function GovernmentPage() {
 
       <Section id="registration" className="scroll-mt-6" label="Registration">
         <SectionLabel>Registration</SectionLabel>
-        <h2 className="heading mt-6 mb-12 max-w-3xl text-[clamp(1.875rem,4.5vw,3rem)]">
+        <h2 className="heading mt-6 max-w-3xl text-[clamp(1.875rem,4.5vw,3rem)]">
           Registered, and ready to quote.
         </h2>
+        <p className="measure mt-6 mb-12 text-obsidian/85">
+          Sourcework LLC is registered in Tennessee and active in SAM.gov for
+          all awards, UEI {registration.uei}, CAGE {registration.cage}. We hold
+          no socioeconomic certifications, no contract vehicles, and no federal
+          past performance to date.
+        </p>
         <CredentialCard />
       </Section>
 

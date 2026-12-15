@@ -13,10 +13,15 @@ export function PlanButton({
   plan,
   label,
   tone,
+  className = "w-full",
+  srLabel,
 }: {
   plan: string;
   label: string;
   tone: "light" | "dark";
+  className?: string;
+  /** Screen reader suffix naming what the button is for. */
+  srLabel?: string;
 }) {
   const href = `/?plan=${encodeURIComponent(plan.toLowerCase())}#audit`;
   const style =
@@ -36,10 +41,10 @@ export function PlanButton({
         window.dispatchEvent(new CustomEvent(AUDIT_PLAN_EVENT, { detail: plan }));
         target.scrollIntoView({ behavior: "smooth", block: "start" });
       }}
-      className={`label inline-flex min-h-12 w-full items-center justify-center px-8 py-4 transition-colors duration-200 ${style}`}
+      className={`label inline-flex min-h-12 ${className} items-center justify-center px-8 py-4 transition-colors duration-200 ${style}`}
     >
       {label}
-      <span className="sr-only">, {plan} plan</span>
+      <span className="sr-only">, {srLabel ?? `${plan} plan`}</span>
     </a>
   );
 }

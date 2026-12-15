@@ -99,6 +99,35 @@ export const growthHero = {
   label: "Local growth for Middle Tennessee",
   title: ["Get found.", "Get chosen.", "Get booked."],
   subhead: site.description,
+  reassurance: "Free audit. No obligation. A reply from a real person.",
+} as const;
+
+export const faqs = [
+  {
+    q: "Do I have to switch website platforms?",
+    a: "No. We work in Squarespace, Wix, WordPress, Shopify, and custom sites. We only recommend a rebuild when the current site is holding you back.",
+  },
+  { q: "Who owns the website and content?", a: "You do. Everything we build is yours." },
+  { q: "Is there a contract?", a: "Three months to start, then month to month." },
+  {
+    q: "How soon will I see results?",
+    a: "Fixes show within weeks. Search and AI visibility build over three to six months.",
+  },
+  {
+    q: "Do you work with medical practices?",
+    a: "Yes. You approve all clinical copy before anything is published.",
+  },
+  {
+    q: "What does the free audit include?",
+    a: "A written review of your website, Google presence, and reviews, with the first fixes ranked.",
+  },
+] as const;
+
+/** About page: who you work with. Headshot shows when /public/images/ryan.jpg exists. */
+export const founder = {
+  heading: "Who you work with",
+  body: "Sourcework is run by Ryan Boggs in Nashville. He has spent more than a decade building a local service business that runs on referrals and search, and Sourcework applies the same playbook for other owners.",
+  headshot: "ryan.jpg",
 } as const;
 
 export const growthServices = [
@@ -106,31 +135,37 @@ export const growthServices = [
     slug: "website",
     title: "Website build and care",
     body: "Fast, modern sites with ongoing updates handled for you.",
+    includes: ["Website fixes and service pages", "Small site edits handled for you", "Full custom rebuild when needed"],
   },
   {
     slug: "google",
     title: "Google Business Profile and local search",
     body: "Show up when nearby customers search.",
+    includes: ["Google Business Profile setup", "Weekly Google Business posts", "Directory listings"],
   },
   {
     slug: "ai-search",
     title: "AI search visibility",
     body: "Be the answer when people ask ChatGPT or Google AI.",
+    includes: ["New search and AI answer pages every month", "Monthly report"],
   },
   {
     slug: "reviews",
     title: "Reviews",
     body: "A simple system to earn more reviews and respond to them.",
+    includes: ["Review request system", "Drafted review replies"],
   },
   {
     slug: "after-hours",
     title: "After-hours call and booking capture",
     body: "Missed calls become booked appointments.",
+    includes: ["Missed-call text back", "After-hours call and booking capture"],
   },
   {
     slug: "social",
     title: "Social content support",
     body: "Posts and short videos that keep your business visible between visits.",
+    includes: ["12 posts and 4 short videos a month", "Quarterly photo and video session"],
     optional: true,
   },
 ] as const;
@@ -206,16 +241,27 @@ export const plans = [
   },
 ] as const;
 
+/** The band under the plan cards, for work outside the three plans. No price. */
+export const customPlan = {
+  slug: "custom",
+  name: "Custom",
+  label: "Custom",
+  heading: "Need something that is not on the list?",
+  body: "AI assistants and automations, CRM setup, booking and intake integrations, multi-location rollouts, and one-time projects. Tell us what you need and we will scope it and quote it.",
+  action: "Request a custom quote",
+  prefill: "I am interested in a custom project.",
+} as const;
+
 export const plansNote =
   "One-time setup is quoted after your free audit. Three-month minimum, then month to month.";
 
 export const caseStudy = {
   label: "Results",
   title: "Our own proof.",
-  body: "We rebuilt a Middle Tennessee real estate site for search and AI visibility. It produced three organic leads in its first three weeks, including buyers who found it through ChatGPT.",
+  body: "We rebuilt a Middle Tennessee real estate site for search and AI visibility. In its first three weeks it brought in three organic inquiries: two buyers searching up to $3.5M and a listing opportunity near $2.8M. Some of them found the site through ChatGPT.",
   facts: [
-    { value: "3", label: "Organic leads" },
-    { value: "3 weeks", label: "From launch" },
+    { value: "3 inquiries", label: "First 3 weeks" },
+    { value: "$3.5M", label: "Top buyer budget" },
     { value: "ChatGPT", label: "Among the sources" },
   ],
 } as const;
@@ -223,7 +269,7 @@ export const caseStudy = {
 export const audiences = [
   {
     title: "Medical and wellness practices",
-    body: "Dental, chiropractic, physical therapy, med spa, and wellness clinics.",
+    body: "Dermatology, dental, chiropractic, physical therapy, med spa, and wellness clinics.",
   },
   {
     title: "Home service companies",
@@ -471,12 +517,4 @@ export const howWeBuy = [
     title: "One named point of contact",
     body: "Quotes, revisions, and purchase orders come from one person at Sourcework, not a shared inbox that nobody owns.",
   },
-] as const;
-
-export const values = [
-  "People",
-  "Technology",
-  "Partnerships",
-  "Execution",
-  "Results",
 ] as const;

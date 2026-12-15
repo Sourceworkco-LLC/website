@@ -1,6 +1,6 @@
 import { Container } from "../Container";
 import { PlanButton } from "./PlanButton";
-import { cta, plans, plansNote } from "@/content/site";
+import { cta, customPlan, plans, plansNote } from "@/content/site";
 
 const price = new Intl.NumberFormat("en-US", {
   style: "currency",
@@ -88,6 +88,28 @@ export function Plans() {
             );
           })}
         </ul>
+
+        {/* Custom work: full width, Obsidian, no price. */}
+        <div className="mt-5 bg-obsidian p-6 text-bone md:p-10">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
+            <div className="lg:col-span-8">
+              <p className="label text-bone/60">{customPlan.label}</p>
+              <h3 className="heading mt-5 text-[clamp(1.5rem,3vw,2.25rem)]">
+                {customPlan.heading}
+              </h3>
+              <p className="measure mt-5 text-bone/80">{customPlan.body}</p>
+            </div>
+            <div className="lg:col-span-4 lg:flex lg:justify-end">
+              <PlanButton
+                plan={customPlan.slug}
+                label={customPlan.action}
+                tone="dark"
+                className="w-full lg:w-auto"
+                srLabel="custom project"
+              />
+            </div>
+          </div>
+        </div>
 
         <p className="mt-8 text-sm text-obsidian/70">{plansNote}</p>
       </Container>
