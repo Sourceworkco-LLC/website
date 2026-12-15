@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
+import { GovernmentNav } from "@/components/GovernmentNav";
 import { Photo } from "@/components/Photo";
 import { Container } from "@/components/Container";
 import { ImageBreak } from "@/components/ImageBreak";
@@ -10,15 +11,16 @@ const description =
   "What Sourcework sources and coordinates: products and equipment, technology and digital, logistics, facilities and field services, specialty sourcing, and supplier coordination.";
 
 export const metadata: Metadata = {
-  title: "Capabilities",
+  title: "Government Capabilities",
   description,
-  alternates: { canonical: "/solutions" },
-  openGraph: { title: `Capabilities | ${site.name}`, description, url: "/solutions" },
+  alternates: { canonical: "/government/capabilities" },
+  openGraph: { title: `Government Capabilities | ${site.name}`, description, url: "/government/capabilities" },
 };
 
 export default function SolutionsPage() {
   return (
     <>
+      <GovernmentNav current="/government/capabilities" />
       <PageHero
         label="Capabilities"
         title="Capability, sourced."

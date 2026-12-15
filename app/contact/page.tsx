@@ -7,7 +7,7 @@ import { contactForm } from "@/content/forms";
 import { cta, registration, site } from "@/content/site";
 
 const description =
-  "Contact Sourcework LLC. Nashville, Tennessee, nationwide service. Requirements and RFQs go through the requirement intake; everything else starts here.";
+  "Contact Sourcework LLC in Nashville, Tennessee. Request a free audit for your local business, submit a government RFQ, or send a general message.";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -17,7 +17,8 @@ export const metadata: Metadata = {
 };
 
 const routes = [
-  { ...cta.requirement, note: "Solicitations, RFQs, line items, statements of work." },
+  { ...cta.audit, note: "Websites, Google presence, reviews, and after-hours booking." },
+  { ...cta.rfq, note: "Solicitations, RFQs, line items, statements of work." },
   { ...cta.supplier, note: "Manufacturers, distributors, and service providers." },
   { ...cta.teaming, note: "Primes looking for a subcontract or teaming partner." },
 ];
@@ -28,7 +29,7 @@ export default function ContactPage() {
       <PageHero
         label="Contact"
         title="Get to the right desk."
-        intro="Requirements, supplier registrations, and teaming inquiries each have their own intake. Anything else starts here."
+        intro="Free audits, government requirements, supplier registrations, and teaming inquiries each have their own intake. Anything else starts here."
       />
 
       <Section label="Contact">
@@ -77,7 +78,8 @@ export default function ContactPage() {
                   <span className="label text-stone-ink">Location</span>
                   <p className="mt-2 text-obsidian">{site.location}</p>
                   <p className="text-sm text-obsidian/70">
-                    {site.serviceArea} service area
+                    {site.region} for local businesses. {site.serviceArea} for
+                    government work.
                   </p>
                 </li>
                 <li>

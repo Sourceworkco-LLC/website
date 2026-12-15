@@ -3,7 +3,7 @@ import { Container } from "./Container";
 import { Photo } from "./Photo";
 import { capabilities } from "@/content/site";
 
-// Five on the home page. Supplier coordination is a /solutions story.
+// Five here. Supplier coordination is a /government/capabilities story.
 const featured = capabilities.slice(0, 5);
 
 // Asymmetric on desktop: two tall, three short. Even cards read as a catalog.
@@ -29,7 +29,7 @@ export function CapabilityGrid() {
             </h2>
           </div>
           <Link
-            href="/solutions"
+            href="/government/capabilities"
             className="label text-obsidian underline underline-offset-4 transition-colors hover:text-evergreen"
           >
             All capabilities
@@ -46,7 +46,7 @@ export function CapabilityGrid() {
               className={`w-[78vw] shrink-0 snap-start sm:w-[58vw] lg:w-auto ${span[index]}`}
             >
               <Link
-                href={`/solutions#${capability.slug}`}
+                href={`/government/capabilities#${capability.slug}`}
                 className={`group relative isolate block h-[22rem] overflow-hidden ${height[index]}`}
               >
                 <Photo

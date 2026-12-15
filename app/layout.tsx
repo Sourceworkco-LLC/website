@@ -3,7 +3,7 @@ import { Sora, Inter } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { StickyCTA } from "@/components/StickyCTA";
-import { registration, site } from "@/content/site";
+import { site } from "@/content/site";
 import "./globals.css";
 
 const sora = Sora({
@@ -23,7 +23,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | ${site.brandLine}`,
+    default: `${site.name} | Local Growth for ${site.region} Businesses`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -34,59 +34,15 @@ export const metadata: Metadata = {
     siteName: site.name,
     locale: "en_US",
     url: site.url,
-    title: `${site.name} | ${site.brandLine}`,
+    title: `${site.name} | Local Growth for ${site.region} Businesses`,
     description: site.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} | ${site.brandLine}`,
+    title: `${site.name} | Local Growth for ${site.region} Businesses`,
     description: site.description,
   },
   robots: { index: true, follow: true },
-};
-
-/**
- * Organization schema. Carries the federal identifiers, and deliberately no
- * telephone property: no phone number is published anywhere on this site,
- * structured data included. Set `site.phone` if that ever changes.
- */
-const organizationSchema = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: site.legalName,
-  alternateName: site.name,
-  url: site.url,
-  email: site.email,
-  slogan: site.brandLine,
-  description: site.description,
-  logo: `${site.url}/brand/lockup-horizontal-obsidian.svg`,
-  identifier: [
-    {
-      "@type": "PropertyValue",
-      name: "UEI",
-      value: registration.uei,
-    },
-    {
-      "@type": "PropertyValue",
-      name: "CAGE",
-      value: registration.cage,
-    },
-  ],
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Nashville",
-    addressRegion: "TN",
-    addressCountry: "US",
-  },
-  contactPoint: [
-    {
-      "@type": "ContactPoint",
-      contactType: "sales",
-      email: site.email,
-      areaServed: "US",
-      availableLanguage: "English",
-    },
-  ],
 };
 
 export default function RootLayout({
@@ -107,10 +63,6 @@ export default function RootLayout({
         <StickyCTA />
         {/* Clears the phone-only sticky action so it never covers the footer. */}
         <div aria-hidden="true" className="h-20 bg-evergreen lg:hidden" />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
-        />
       </body>
     </html>
   );

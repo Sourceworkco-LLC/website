@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
+import { GovernmentNav } from "@/components/GovernmentNav";
 import { Section, SectionLabel } from "@/components/Section";
 import { IntakeForm } from "@/components/forms/IntakeForm";
 import { supplierForm } from "@/content/forms";
@@ -9,15 +10,16 @@ const description =
   "Manufacturers, distributors, subcontractors, and specialty providers: register with Sourcework to be considered against live government requirements.";
 
 export const metadata: Metadata = {
-  title: "Become a supplier",
+  title: "Become a Government Supplier",
   description,
-  alternates: { canonical: "/suppliers" },
-  openGraph: { title: `Become a supplier | ${site.name}`, description, url: "/suppliers" },
+  alternates: { canonical: "/government/suppliers" },
+  openGraph: { title: `Become a Government Supplier | ${site.name}`, description, url: "/government/suppliers" },
 };
 
 export default function SuppliersPage() {
   return (
     <>
+      <GovernmentNav current="/government/suppliers" />
       <PageHero
         label="Suppliers"
         title="Become a Sourcework supplier."

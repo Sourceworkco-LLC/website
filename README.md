@@ -1,7 +1,9 @@
 # sourceworkco.com
 
-Marketing site for **Sourcework LLC**, a Tennessee government contracting and
-procurement company. Next.js App Router, TypeScript, Tailwind CSS 4, static
+Marketing site for **Sourcework LLC**, a Nashville company. Local growth
+services for Middle Tennessee businesses (websites, Google presence, AI search
+visibility, reviews, after-hours booking) lead the site; government contracting
+has its own section under `/government`. Next.js App Router, TypeScript, Tailwind CSS 4, static
 first, deployed on Vercel.
 
 ## First push
@@ -55,14 +57,26 @@ a progressive mozjpeg. Next/Image derives AVIF and WebP from there.
 
 | Route | Job |
 | --- | --- |
-| `/` | Positioning, registration proof above the fold, capabilities, pipeline, three audience paths |
-| `/solutions` | The four capabilities in depth, plus how we work with agencies |
-| `/government` | Credential panel, full contracting officer quick reference, contract vehicles |
-| `/rfq` | Requirement and RFQ intake, with document upload. The primary conversion path |
-| `/suppliers` | Supplier registration, and how we buy |
-| `/teaming` | Where Sourcework contributes on a prime's scope, and a teaming inquiry |
+| `/` | Local growth: hero, services, how it works, plans, results, who we work with, free audit form |
+| `/government` | Everything that used to be the home page: capabilities, process, SAM.gov registration, quick reference, contract vehicles, RFQ intake. The tagline appears here only |
+| `/government/capabilities` | The six capabilities in depth |
+| `/government/rfq` | Requirement and RFQ intake, with document upload |
+| `/government/suppliers` | Supplier registration, and how we buy |
+| `/government/teaming` | Where Sourcework contributes on a prime's scope, and a teaming inquiry |
 | `/about` | What the company is, stated without overclaiming |
-| `/contact` | General contact, routed to the three specific intakes |
+| `/contact` | General contact, routed to the specific intakes |
+
+### Redirects
+
+Old paths answer with a permanent (308) redirect, set in `next.config.ts`:
+`/solutions`, `/rfq`, `/suppliers`, `/teaming` move under `/government/`, and
+`/ai-services` (retired) goes to `/#services`.
+
+### Copy rules for the growth offering
+
+Prices appear only in the Plans section, as monthly "from" figures. Setup fees
+are never published. No testimonials, client names, or logos. No HIPAA or
+compliance claims. No phone number. No em dashes.
 
 ## Editing content
 
@@ -160,7 +174,7 @@ site animates without user action, and `prefers-reduced-motion` disables it.
 
 ## Forms and intake
 
-All four forms (requirement, supplier, teaming, contact) are described in
+All five forms (audit, requirement, supplier, teaming, contact) are described in
 `content/forms.ts` and rendered by one component, `components/forms/IntakeForm.tsx`.
 Adding a field is a one-line edit; every form then validates, submits, and fails
 identically. They post multipart form data to `app/api/intake/route.ts`, which
@@ -175,7 +189,10 @@ delivers by email through Resend.
   forwarding a solicitation at 4:55pm is not stopped by a form.
 - With no `RESEND_API_KEY`, the route answers `{ ok: false, reason: "unconfigured" }`
   and the form offers a `mailto:` compose window pre-filled with what was typed.
-- A hidden `fax` honeypot field silently accepts and discards bot traffic.
+- A hidden, unlabeled `hp` honeypot field silently accepts and discards bot
+  traffic. It has no visible label, so it never shows as a stray line.
+- The Plans buttons link to `/?plan=<name>#audit`; `components/growth/AuditPrefill.tsx`
+  writes the plan name into "What you want help with".
 - Delivery failures log the whole submission so nothing is lost.
 
 Environment variables (see `.env.example`, all server side):

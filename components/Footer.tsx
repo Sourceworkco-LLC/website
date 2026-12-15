@@ -1,9 +1,19 @@
 import Link from "next/link";
 import { Container } from "./Container";
 import { Lockup } from "./Lockup";
-import { cta, nav, registration, site } from "@/content/site";
+import { cta, governmentNav, registration, site } from "@/content/site";
 
-const actions = [cta.requirement, cta.supplier, cta.teaming];
+const siteLinks = [
+  { href: "/#services", label: "Services" },
+  { href: "/#how-it-works", label: "How It Works" },
+  { href: "/#plans", label: "Plans" },
+  { href: "/#results", label: "Results" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+];
+
+const linkClass =
+  "text-sm text-bone/85 underline-offset-4 transition-colors hover:text-bone hover:underline";
 
 /** Footer on Evergreen. All text is Bone: Obsidian on Evergreen fails AA. */
 export function Footer() {
@@ -11,37 +21,29 @@ export function Footer() {
     <footer className="bg-evergreen text-bone">
       <Container>
         <div className="grid gap-12 py-16 md:grid-cols-12 md:py-20">
-          <div className="md:col-span-5">
+          <div className="md:col-span-4">
             <Lockup href={null} className="text-bone" />
-            <p className="heading mt-8 text-xl text-bone">{site.brandLine}</p>
-            <p className="label mt-3 text-bone/60">{site.tagline}</p>
-
-            <dl className="mt-10 space-y-2 text-sm text-bone/75">
-              <div className="flex gap-3">
-                <dt className="label text-bone/50">UEI</dt>
-                <dd className="code">{registration.uei}</dd>
-              </div>
-              <div className="flex gap-3">
-                <dt className="label text-bone/50">CAGE</dt>
-                <dd className="code">{registration.cage}</dd>
-              </div>
-              <div className="flex gap-3">
-                <dt className="label text-bone/50">SAM.gov</dt>
-                <dd className="label text-bone">Active</dd>
-              </div>
-            </dl>
+            <p className="heading mt-8 text-xl text-bone">
+              Get found. Get chosen. Get booked.
+            </p>
+            <p className="mt-3 max-w-xs text-sm text-bone/70">
+              Local growth for practices and service businesses in {site.region}.
+            </p>
+            <Link
+              href={cta.audit.href}
+              className="label mt-8 inline-flex min-h-12 items-center bg-bone px-6 py-3 text-obsidian transition-colors hover:bg-stone"
+            >
+              {cta.audit.label}
+            </Link>
           </div>
 
-          <div className="grid gap-10 sm:grid-cols-3 md:col-span-7">
+          <div className="grid gap-10 sm:grid-cols-3 md:col-span-8">
             <nav aria-label="Footer">
               <h2 className="label text-bone/70">Site</h2>
               <ul className="mt-4 space-y-2">
-                {[...nav, { href: "/contact", label: "Contact" }].map((item) => (
+                {siteLinks.map((item) => (
                   <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      className="text-sm text-bone/85 underline-offset-4 transition-colors hover:text-bone hover:underline"
-                    >
+                    <Link href={item.href} className={linkClass}>
                       {item.label}
                     </Link>
                   </li>
@@ -50,43 +52,42 @@ export function Footer() {
             </nav>
 
             <div>
-              <h2 className="label text-bone/70">Start</h2>
+              <h2 className="label text-bone/70">Government</h2>
               <ul className="mt-4 space-y-2">
-                {actions.map((action) => (
-                  <li key={action.href}>
-                    <Link
-                      href={action.href}
-                      className="text-sm text-bone/85 underline-offset-4 transition-colors hover:text-bone hover:underline"
-                    >
-                      {action.label}
+                {governmentNav.map((item) => (
+                  <li key={item.href}>
+                    <Link href={item.href} className={linkClass}>
+                      {item.label}
                     </Link>
                   </li>
                 ))}
                 <li>
-                  <a
-                    href={cta.capabilities.href}
-                    download
-                    className="text-sm text-bone/85 underline-offset-4 transition-colors hover:text-bone hover:underline"
-                  >
-                    {cta.capabilities.label}
+                  <a href={cta.capabilities.href} download className={linkClass}>
+                    Capability statement
                   </a>
                 </li>
               </ul>
+              <dl className="mt-6 space-y-1 text-xs text-bone/70">
+                <div className="flex gap-3">
+                  <dt className="label text-bone/50">UEI</dt>
+                  <dd className="code">{registration.uei}</dd>
+                </div>
+                <div className="flex gap-3">
+                  <dt className="label text-bone/50">CAGE</dt>
+                  <dd className="code">{registration.cage}</dd>
+                </div>
+              </dl>
             </div>
 
             <div>
               <h2 className="label text-bone/70">Contact</h2>
               <ul className="mt-4 space-y-2 text-sm text-bone/85">
                 <li>
-                  <a
-                    href={`mailto:${site.email}`}
-                    className="underline-offset-4 transition-colors hover:text-bone hover:underline"
-                  >
+                  <a href={`mailto:${site.email}`} className={linkClass}>
                     {site.email}
                   </a>
                 </li>
                 <li>{site.location}</li>
-                <li>{site.serviceArea}</li>
               </ul>
             </div>
           </div>

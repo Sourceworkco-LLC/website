@@ -3,10 +3,10 @@ import { PageHero } from "@/components/PageHero";
 import { Container } from "@/components/Container";
 import { Photo } from "@/components/Photo";
 import { ClosingCTA } from "@/components/ClosingCTA";
-import { registration, values, site } from "@/content/site";
+import { cta, registration, values, site } from "@/content/site";
 
 const description =
-  "Every finished job starts upstream. Sourcework finds the capability behind an outcome and puts it to work. Nashville, Tennessee.";
+  "About Sourcework LLC, a Nashville company that helps Middle Tennessee practices and service businesses get found online, and a registered government contractor.";
 
 export const metadata: Metadata = {
   title: "About",
@@ -21,7 +21,7 @@ export default function AboutPage() {
       <PageHero
         label="About"
         title="The work behind the work."
-        intro="Every finished job starts somewhere upstream. Sourcework is what happens up there."
+        intro="Sourcework is a Nashville company. We help local practices and service businesses get found, get chosen, and get booked, and we take on government contracting work as a registered small business."
       />
 
       <section className="bg-bone py-16 md:py-24" aria-label="The idea">
@@ -30,19 +30,18 @@ export default function AboutPage() {
             <div className="lg:col-span-6">
               <div className="measure space-y-6 text-lg text-obsidian/85">
                 <p>
-                  A facility needs work. A team needs technology. A project needs
-                  materials. An agency needs a problem solved.
+                  A clinic needs new patients. A contractor needs the phone to
+                  ring. A facility needs work. An agency needs a problem solved.
                 </p>
                 <p>
-                  The capability to solve it almost always exists already. It is
-                  just scattered. The manufacturer is in one state. The
-                  distributor is in another. The specialist is somewhere else
-                  entirely. Freight is a separate company. Compliance is a
-                  separate constraint.
+                  The pieces to solve it almost always exist already. They are
+                  just scattered. The website is with one vendor. The Google
+                  profile was set up years ago and forgotten. Reviews come in
+                  when they come in. Calls after five go to voicemail.
                 </p>
                 <p className="heading text-2xl text-obsidian">
-                  Someone has to find the right capability, assemble the
-                  commercial path, and make the outcome happen.
+                  Someone has to pull the pieces together, keep them working,
+                  and make the outcome happen.
                 </p>
                 <p>That is the work behind the work. That is the company.</p>
               </div>
@@ -101,10 +100,11 @@ export default function AboutPage() {
                 and no federal past performance to date.
               </p>
               <p className="measure mt-6 text-obsidian/85">
-                What we offer a buyer today is the ability to read a scope, find
-                who can actually fill it, verify that before promising anything,
-                and stay accountable through delivery. Government procurement is
-                where we work now. The idea is bigger than that.
+                Most of our work today is local growth for {site.region}{" "}
+                businesses: websites, Google presence, AI search visibility,
+                reviews, and after-hours booking. Our government work runs on the
+                same habits: read the scope, verify before promising anything,
+                and stay accountable through delivery.
               </p>
 
               <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3 border-t rule pt-6">
@@ -119,7 +119,12 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <ClosingCTA />
+      <ClosingCTA
+        heading="Want to see where you stand?"
+        body="Start with a free audit of your website, Google presence, and reviews."
+        primary={cta.audit}
+        secondary={{ label: "Government contracting", href: "/government" }}
+      />
     </>
   );
 }

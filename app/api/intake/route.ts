@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { site } from "@/content/site";
 import {
-  aiServicesForm,
+  auditForm,
   contactForm,
   requirementForm,
   supplierForm,
@@ -13,7 +13,7 @@ export const runtime = "nodejs";
 
 /** Human labels for the email body, taken from the form schemas. */
 const labels = new Map<string, string>(
-  [...requirementForm, ...supplierForm, ...teamingForm, ...contactForm, ...aiServicesForm]
+  [...requirementForm, ...supplierForm, ...teamingForm, ...contactForm, ...auditForm]
     .flatMap((group) => group.fields)
     .map((field) => [field.name, field.label]),
 );
@@ -23,7 +23,7 @@ const subjects: Record<string, string> = {
   supplier: "Supplier registration",
   teaming: "Teaming inquiry",
   contact: "General inquiry",
-  "ai-services": "AI services",
+  audit: "Free audit request",
 };
 
 const looksLikeEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
@@ -47,13 +47,13 @@ export async function POST(request: Request) {
   }
 
   // Honeypot. Answer as though it went through.
-  if (String(form.get("fax") ?? "").trim()) {
+  if (String(form.get("hp") ?? "").trim()) {
     return NextResponse.json({ ok: true });
   }
 
   const formType = String(form.get("formType") ?? "contact");
   const pageUrl = String(form.get("pageUrl") ?? "");
-  const skip = new Set(["fax", "formType", "pageUrl"]);
+  const skip = new Set(["hp", "formType", "pageUrl"]);
 
   const fields: [string, string][] = [];
   const files: File[] = [];
@@ -86,7 +86,7 @@ export async function POST(request: Request) {
   }
 
   const who = fields.find(([label]) => label === "Company")?.[1]
-    ?? fields.find(([label]) => label === "Business name")?.[1]
+    ?? fields.find(([label]) => label === "Business")?.[1]
     ?? fields.find(([label]) => label === "Agency or organization")?.[1]
     ?? fields.find(([label]) => label === "Name")?.[1]
     ?? email;

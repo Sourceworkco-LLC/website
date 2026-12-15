@@ -26,8 +26,11 @@ export function IntakeForm({
   submitLabel,
   successTitle = "Received.",
   successBody,
+  idPrefix,
 }: {
   formType: string;
+  /** Element id prefix for the fields. Defaults to the form type. */
+  idPrefix?: string;
   groups: FormGroup[];
   submitLabel: string;
   successTitle?: string;
@@ -111,25 +114,32 @@ export function IntakeForm({
 
   return (
     <form onSubmit={onSubmit} encType="multipart/form-data" className="space-y-12">
-      {/* Honeypot: hidden from people, tempting to bots. */}
-      <div aria-hidden="true" className="absolute left-[-9999px] h-px w-px overflow-hidden">
-        <label htmlFor={`${formType}-fax`}>Fax</label>
-        <input id={`${formType}-fax`} name="fax" type="text" tabIndex={-1} autoComplete="off" />
-      </div>
+      {/* Honeypot: no label and no visible line, invisible to people and to
+          reader views, still filled in by bots. */}
+      <input
+        name="hp"
+        type="text"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="absolute left-[-9999px] h-px w-px overflow-hidden opacity-0"
+        style={{ position: "absolute", left: "-9999px" }}
+      />
 
       {groups.map((group) => (
-        <fieldset key={group.legend} className="border-t rule pt-8">
-          <legend className="sr-only">{group.legend}</legend>
-          <p className="label text-stone-ink" aria-hidden="true">
+        <fieldset key={group.legend}>
+          {/* One visible legend per group. It used to render twice (a hidden
+              legend plus a visible copy), which duplicated the heading. */}
+          <legend className="label float-left w-full border-t rule pt-8 text-stone-ink">
             {group.legend}
-          </p>
+          </legend>
           {group.note ? (
-            <p className="measure mt-3 text-sm text-obsidian/70">{group.note}</p>
+            <p className="measure clear-both pt-3 text-sm text-obsidian/70">{group.note}</p>
           ) : null}
 
-          <div className="mt-8 grid gap-6 sm:grid-cols-2">
+          <div className="clear-both grid gap-6 pt-8 sm:grid-cols-2">
             {group.fields.map((field) => {
-              const id = `${formType}-${field.name}`;
+              const id = `${idPrefix ?? formType}-${field.name}`;
               return (
                 <div
                   key={field.name}

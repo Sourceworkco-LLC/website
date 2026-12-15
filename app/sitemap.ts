@@ -3,14 +3,13 @@ import { site } from "@/content/site";
 
 const routes = [
   "",
-  "/solutions",
-  "/government",
-  "/rfq",
-  "/suppliers",
-  "/teaming",
-  "/ai-services",
   "/about",
   "/contact",
+  "/government",
+  "/government/capabilities",
+  "/government/rfq",
+  "/government/suppliers",
+  "/government/teaming",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -20,6 +19,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${site.url}${route}`,
     lastModified,
     changeFrequency: "monthly",
-    priority: route === "" ? 1 : route === "/government" || route === "/rfq" ? 0.9 : 0.8,
+    priority: route === "" ? 1 : route === "/government" ? 0.9 : 0.8,
   }));
 }
