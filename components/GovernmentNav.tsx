@@ -18,7 +18,7 @@ export function GovernmentNav({ current }: { current: string }) {
               <Link
                 href={item.href}
                 aria-current={item.href === current ? "page" : undefined}
-                className={`label transition-colors hover:text-obsidian ${
+                className={`label transition-colors hover:text-copper ${
                   item.href === current
                     ? "text-obsidian underline underline-offset-4"
                     : "text-stone-ink"

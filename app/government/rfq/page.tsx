@@ -78,7 +78,7 @@ export default function RfqPage() {
                 Prefer email? Send it to{" "}
                 <a
                   href={`mailto:${site.email}`}
-                  className="underline underline-offset-4 hover:text-evergreen"
+                  className="underline underline-offset-4 hover:text-copper"
                 >
                   {site.email}
                 </a>

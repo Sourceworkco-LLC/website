@@ -99,8 +99,21 @@ export async function POST(request: Request) {
     .filter(Boolean)
     .join("\n");
 
+  // Context for every delivery log line. Names which variables are present,
+  // never their values.
+  const env = process.env.VERCEL_ENV ?? "local";
+  const config = {
+    env,
+    formType,
+    hasApiKey: Boolean(process.env.RESEND_API_KEY),
+    hasFrom: Boolean(process.env.CONTACT_FROM_EMAIL),
+    hasNotify: Boolean(process.env.CONTACT_NOTIFY_EMAIL),
+  };
+
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
+    // Visible in Vercel runtime logs. The visitor is offered a mailto fallback.
+    console.error("INTAKE DELIVERY FAILED: RESEND_API_KEY is not set", config, body);
     return NextResponse.json({ ok: false, reason: "unconfigured" }, { status: 200 });
   }
 
@@ -129,12 +142,18 @@ export async function POST(request: Request) {
     });
 
     if (!response.ok) {
-      // Log the whole submission so it is recoverable from the deploy logs.
-      console.error("INTAKE DELIVERY FAILED", await response.text(), body);
+      // The provider's own status and error message, plus the whole
+      // submission so it is recoverable from the deploy logs.
+      console.error(
+        `INTAKE DELIVERY FAILED: Resend answered ${response.status}`,
+        await response.text(),
+        config,
+        body,
+      );
       return NextResponse.json({ ok: false, reason: "failed" }, { status: 502 });
     }
   } catch (error) {
-    console.error("INTAKE DELIVERY FAILED", error, body);
+    console.error("INTAKE DELIVERY FAILED: request to Resend threw", error, config, body);
     return NextResponse.json({ ok: false, reason: "failed" }, { status: 502 });
   }
 

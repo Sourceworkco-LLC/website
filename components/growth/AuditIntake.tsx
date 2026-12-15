@@ -10,28 +10,28 @@ export function AuditIntake() {
     <section
       id="audit"
       className="scroll-mt-6 border-t rule bg-bone py-20 md:py-28"
-      aria-label="Request a free audit"
+      aria-label="Free Visibility Audit"
     >
       <Container>
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
-            <p className="label text-stone-ink">Free audit</p>
+            <p className="label text-stone-ink">Free Visibility Audit</p>
             <h2 className="heading mt-5 text-[clamp(1.875rem,4.5vw,3rem)]">
-              Request a free audit.
+              Get your Free Visibility Audit.
             </h2>
-            <p className="measure mt-6 text-obsidian/80">
-              We review your website, your Google presence, and your reviews,
-              then send back what is working, what is missing, and what we
-              would fix first. No obligation.
+            <p className="measure mt-6 text-obsidian/85">
+              We review your website, your Google presence, and your reviews.
+              You receive a one-page scorecard with the first fixes ranked. No
+              obligation.
             </p>
 
-            <ul className="mt-10 space-y-3 border-t rule pt-6 text-sm text-obsidian/75">
+            <ul className="mt-10 space-y-3 border-t rule pt-6 text-sm text-obsidian/85">
               <li>Plain language, no jargon.</li>
               <li>
                 Prefer email? Write to{" "}
                 <a
                   href={`mailto:${site.email}`}
-                  className="text-obsidian underline underline-offset-4 hover:text-evergreen"
+                  className="text-obsidian underline underline-offset-4 hover:text-copper"
                 >
                   {site.email}
                 </a>
@@ -47,7 +47,7 @@ export function AuditIntake() {
                 groups={auditForm}
                 submitLabel="Request my free audit"
                 successTitle="Request received."
-                successBody={`Thanks. You will hear back from ${site.email} with next steps for your audit.`}
+                successBody={`Thanks. You will hear back from ${site.email} with next steps for your Free Visibility Audit.`}
               />
               <AuditPrefill />
             </div>

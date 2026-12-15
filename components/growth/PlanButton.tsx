@@ -12,22 +12,17 @@ import { AUDIT_PLAN_EVENT } from "./AuditPrefill";
 export function PlanButton({
   plan,
   label,
-  tone,
   className = "w-full",
   srLabel,
 }: {
   plan: string;
   label: string;
-  tone: "light" | "dark";
   className?: string;
   /** Screen reader suffix naming what the button is for. */
   srLabel?: string;
 }) {
   const href = `/?plan=${encodeURIComponent(plan.toLowerCase())}#audit`;
-  const style =
-    tone === "dark"
-      ? "bg-bone text-obsidian hover:bg-stone"
-      : "bg-obsidian text-bone hover:bg-evergreen";
+  const style = "bg-copper text-bone hover:bg-copper-deep";
 
   return (
     <a

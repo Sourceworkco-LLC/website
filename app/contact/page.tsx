@@ -51,11 +51,11 @@ export default function ContactPage() {
                 <li key={route.href} className="border-b rule py-5">
                   <Link
                     href={route.href}
-                    className="label text-obsidian underline underline-offset-4 transition-colors hover:text-evergreen"
+                    className="label text-obsidian underline underline-offset-4 transition-colors hover:text-copper"
                   >
                     {route.label}
                   </Link>
-                  <p className="mt-2 text-sm text-obsidian/70">{route.note}</p>
+                  <p className="mt-2 text-sm text-obsidian/80">{route.note}</p>
                 </li>
               ))}
             </ul>
@@ -68,7 +68,7 @@ export default function ContactPage() {
                   <p className="mt-2">
                     <a
                       href={`mailto:${site.email}`}
-                      className="text-obsidian underline underline-offset-4 transition-colors hover:text-evergreen"
+                      className="text-obsidian underline underline-offset-4 transition-colors hover:text-copper"
                     >
                       {site.email}
                     </a>
@@ -77,7 +77,7 @@ export default function ContactPage() {
                 <li>
                   <span className="label text-stone-ink">Location</span>
                   <p className="mt-2 text-obsidian">{site.location}</p>
-                  <p className="text-sm text-obsidian/70">
+                  <p className="text-sm text-obsidian/80">
                     {site.region} for local businesses. {site.serviceArea} for
                     government work.
                   </p>

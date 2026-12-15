@@ -22,7 +22,7 @@ export function StickyCTA() {
       >
         <Link
           href={action.href}
-          className="label flex min-h-12 items-center justify-center bg-bone px-6 py-3 text-obsidian"
+          className="label flex min-h-12 items-center justify-center bg-copper px-6 py-3 text-bone hover:bg-copper-deep"
         >
           {action.label}
         </Link>

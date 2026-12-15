@@ -134,7 +134,7 @@ export function IntakeForm({
             {group.legend}
           </legend>
           {group.note ? (
-            <p className="measure clear-both pt-3 text-sm text-obsidian/70">{group.note}</p>
+            <p className="measure clear-both pt-3 text-sm text-obsidian/80">{group.note}</p>
           ) : null}
 
           <div className="clear-both grid gap-6 pt-8 sm:grid-cols-2">
@@ -196,7 +196,7 @@ export function IntakeForm({
                   )}
 
                   {field.help ? (
-                    <p className="mt-2 text-sm text-obsidian/60">{field.help}</p>
+                    <p className="mt-2 text-sm text-obsidian/80">{field.help}</p>
                   ) : null}
                 </div>
               );
@@ -209,7 +209,7 @@ export function IntakeForm({
         <button
           type="submit"
           disabled={state === "sending"}
-          className="label inline-flex min-h-12 items-center bg-obsidian px-8 py-4 text-bone transition-colors duration-200 hover:bg-evergreen disabled:opacity-60"
+          className="label inline-flex min-h-12 items-center bg-copper px-8 py-4 text-bone transition-colors duration-200 hover:bg-copper-deep disabled:opacity-60"
         >
           {state === "sending" ? "Sending" : submitLabel}
         </button>

@@ -62,11 +62,13 @@ export type NavItem = {
   children?: readonly { href: string; label: string }[];
 };
 
+/** Home anchors in page order. */
 export const nav: readonly NavItem[] = [
   { href: "/#services", label: "Services" },
+  { href: "/#ai-search", label: "AI Search" },
+  { href: "/#results", label: "Results" },
   { href: "/#how-it-works", label: "How It Works" },
   { href: "/#plans", label: "Plans" },
-  { href: "/#results", label: "Results" },
   { href: "/government", label: "Government", children: governmentNav },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
@@ -98,7 +100,8 @@ export const cta = {
 export const growthHero = {
   label: "Local growth for Middle Tennessee",
   title: ["Get found.", "Get chosen.", "Get booked."],
-  subhead: site.description,
+  subhead:
+    "More calls and bookings from Google and AI search, without managing any of it yourself.",
   reassurance: "Free audit. No obligation. A reply from a real person.",
 } as const;
 
@@ -118,8 +121,8 @@ export const faqs = [
     a: "Yes. You approve all clinical copy before anything is published.",
   },
   {
-    q: "What does the free audit include?",
-    a: "A written review of your website, Google presence, and reviews, with the first fixes ranked.",
+    q: "What does the Free Visibility Audit include?",
+    a: "A one-page scorecard covering your website, Google presence, and reviews, with the first fixes ranked.",
   },
 ] as const;
 
@@ -173,7 +176,7 @@ export const growthServices = [
 export const growthSteps = [
   {
     step: "01",
-    title: "Free audit",
+    title: "Free Visibility Audit",
     body: "We review your site, Google presence, and reviews.",
   },
   {
@@ -234,7 +237,7 @@ export const plans = [
       "8 new answer pages a month",
       "After-hours call and booking capture",
       "Social content: 12 posts and 4 short videos a month",
-      "Google Ads management (ad spend separate)",
+      "Google Ads and Local Services Ads management (ad spend separate)",
       "Quarterly photo and video session",
       "Same-day priority edits",
     ],
@@ -247,7 +250,7 @@ export const customPlan = {
   name: "Custom",
   label: "Custom",
   heading: "Need something that is not on the list?",
-  body: "AI assistants and automations, CRM setup, booking and intake integrations, multi-location rollouts, and one-time projects. Tell us what you need and we will scope it and quote it.",
+  body: "AI assistants and automations, CRM setup, booking and intake integrations, multi-location rollouts, a one-time AI Search Report, and other one-time projects. Tell us what you need and we will scope it and quote it.",
   action: "Request a custom quote",
   prefill: "I am interested in a custom project.",
 } as const;
@@ -255,9 +258,23 @@ export const customPlan = {
 export const plansNote =
   "One-time setup is quoted after your free audit. Three-month minimum, then month to month.";
 
+/** The AI search band. */
+export const aiSearch = {
+  label: "AI search",
+  heading: "Be the business ChatGPT recommends.",
+  body: "More people now ask AI where to go instead of scrolling search results. We structure your site so ChatGPT, Google AI, and Perplexity can read it, trust it, and name you.",
+  points: [
+    "Clear answers to the questions customers ask.",
+    "Structured data AI tools can read.",
+    "Monthly tracking of how AI describes your business.",
+  ],
+} as const;
+
 export const caseStudy = {
   label: "Results",
   title: "Our own proof.",
+  /** Browser-framed screenshot. The slot hides until this file exists. */
+  screenshot: "case-study.png",
   body: "We rebuilt a Middle Tennessee real estate site for search and AI visibility. In its first three weeks it brought in three organic inquiries: two buyers searching up to $3.5M and a listing opportunity near $2.8M. Some of them found the site through ChatGPT.",
   facts: [
     { value: "3 inquiries", label: "First 3 weeks" },

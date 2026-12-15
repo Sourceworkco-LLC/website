@@ -36,7 +36,7 @@ export function Plans() {
                 <div className="flex min-h-7 items-center justify-between gap-4">
                   <h3 className="heading text-2xl uppercase tracking-[0.08em]">{plan.name}</h3>
                   {recommended ? (
-                    <span className="label border border-bone/70 px-2 py-1 text-bone">
+                    <span className="label bg-copper px-2.5 py-1.5 text-bone">
                       Recommended
                     </span>
                   ) : null}
@@ -49,7 +49,7 @@ export function Plans() {
                   <span className="display text-[2.5rem] leading-none">
                     {price.format(plan.price)}
                   </span>
-                  <span className={recommended ? "text-bone/75" : "text-obsidian/70"}>/mo</span>
+                  <span className={recommended ? "text-bone/75" : "text-obsidian/80"}>/mo</span>
                 </p>
 
                 <p className={`mt-4 ${recommended ? "text-bone/85" : "text-obsidian/80"}`}>
@@ -62,7 +62,7 @@ export function Plans() {
                   {plan.features.map((feature) => (
                     <li
                       key={feature}
-                      className={`flex gap-3 border-b py-3 text-sm ${
+                      className={`flex gap-3 border-b py-3 text-base ${
                         recommended ? "rule-on-dark text-bone/90" : "rule text-obsidian/85"
                       }`}
                     >
@@ -81,7 +81,6 @@ export function Plans() {
                   <PlanButton
                     plan={plan.name}
                     label={cta.audit.label}
-                    tone={recommended ? "dark" : "light"}
                   />
                 </div>
               </li>
@@ -103,7 +102,6 @@ export function Plans() {
               <PlanButton
                 plan={customPlan.slug}
                 label={customPlan.action}
-                tone="dark"
                 className="w-full lg:w-auto"
                 srLabel="custom project"
               />
@@ -111,7 +109,7 @@ export function Plans() {
           </div>
         </div>
 
-        <p className="mt-8 text-sm text-obsidian/70">{plansNote}</p>
+        <p className="mt-8 text-sm text-obsidian/80">{plansNote}</p>
       </Container>
     </section>
   );

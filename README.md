@@ -72,6 +72,12 @@ Old paths answer with a permanent (308) redirect, set in `next.config.ts`:
 `/solutions`, `/rfq`, `/suppliers`, `/teaming` move under `/government/`, and
 `/ai-services` (retired) goes to `/#services`.
 
+### Optional images
+
+Two slots hide themselves until their file exists, checked at build time, so
+redeploy after adding one: `public/images/case-study.png` (browser-framed
+screenshot in Results) and `public/images/ryan.jpg` (headshot on /about).
+
 ### Copy rules for the growth offering
 
 Prices appear only in the Plans section, as monthly "from" figures. Setup fees
@@ -129,8 +135,13 @@ script and re-run it, or drop a designed PDF at the same path to replace it.
 Tokens are declared in `app/globals.css` under `@theme`, so Tailwind utilities
 (`bg-evergreen`, `text-bone`, `border-obsidian/45`) come from the same source.
 
-One addition to the four: `--color-stone-ink` (`#6E6A62`), Stone darkened to the
-same hue. Stone on Bone measures 2.3:1, which fails WCAG AA for small text, so
+One accent: **Copper** `#9C4F1F`, used only for primary buttons, the
+Recommended tag, and link hover on light surfaces. Bone on Copper is 5.3:1 and
+Copper on Bone is 5.3:1, both AA. Copper fails on Evergreen (2.1:1), so links
+on dark surfaces hover to Bone. Button hover is `copper-deep` `#86431A`.
+
+One addition to the four: `--color-stone-ink` (`#58544D`, 6.7:1 on Bone), Stone
+darkened to the same hue. Stone on Bone measures 2.3:1, which fails WCAG AA for small text, so
 muted text on light surfaces uses `stone-ink` while Stone stays on rules and on
 dark surfaces where it passes. Obsidian text is never placed on Evergreen.
 
@@ -193,7 +204,10 @@ delivers by email through Resend.
   traffic. It has no visible label, so it never shows as a stray line.
 - The Plans buttons link to `/?plan=<name>#audit`; `components/growth/AuditPrefill.tsx`
   writes the plan name into "What you want help with".
-- Delivery failures log the whole submission so nothing is lost.
+- Delivery failures log the whole submission so nothing is lost. Every
+  failure, including a missing `RESEND_API_KEY`, logs a line starting
+  `INTAKE DELIVERY FAILED` with the provider's status and which variables are
+  present (names only, never values). Search for it in Vercel runtime logs.
 
 Environment variables (see `.env.example`, all server side):
 

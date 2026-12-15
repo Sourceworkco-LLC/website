@@ -34,7 +34,7 @@ export function QuickReference() {
               {"href" in row && row.href ? (
                 <a
                   href={row.href}
-                  className="underline underline-offset-4 transition-colors hover:text-evergreen"
+                  className="underline underline-offset-4 transition-colors hover:text-copper"
                 >
                   {row.value}
                 </a>

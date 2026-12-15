@@ -4,6 +4,7 @@ import { Services } from "@/components/growth/Services";
 import { HowItWorks } from "@/components/growth/HowItWorks";
 import { Plans } from "@/components/growth/Plans";
 import { Results } from "@/components/growth/Results";
+import { AiSearch } from "@/components/growth/AiSearch";
 import { Audiences } from "@/components/growth/Audiences";
 import { Faq } from "@/components/growth/Faq";
 import { AuditIntake } from "@/components/growth/AuditIntake";
@@ -127,11 +128,12 @@ export default function HomePage() {
   return (
     <>
       <GrowthHero />
+      <Audiences />
       <Services />
+      <AiSearch />
+      <Results />
       <HowItWorks />
       <Plans />
-      <Results />
-      <Audiences />
       <Faq />
       <AuditIntake />
       <script

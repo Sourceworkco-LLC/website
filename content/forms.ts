@@ -235,7 +235,7 @@ export const contactForm: FormGroup[] = [
  */
 export const auditForm: FormGroup[] = [
   {
-    legend: "About your business",
+    legend: "Your Free Visibility Audit",
     fields: [
       { name: "name", label: "Name", type: "text", required: true, half: true, autoComplete: "name" },
       { name: "business", label: "Business", type: "text", required: true, half: true, autoComplete: "organization" },

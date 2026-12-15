@@ -5,9 +5,10 @@ import { cta, governmentNav, registration, site } from "@/content/site";
 
 const siteLinks = [
   { href: "/#services", label: "Services" },
+  { href: "/#ai-search", label: "AI Search" },
+  { href: "/#results", label: "Results" },
   { href: "/#how-it-works", label: "How It Works" },
   { href: "/#plans", label: "Plans" },
-  { href: "/#results", label: "Results" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
@@ -31,7 +32,7 @@ export function Footer() {
             </p>
             <Link
               href={cta.audit.href}
-              className="label mt-8 inline-flex min-h-12 items-center bg-bone px-6 py-3 text-obsidian transition-colors hover:bg-stone"
+              className="label mt-8 inline-flex min-h-12 items-center bg-copper px-6 py-3 text-bone transition-colors hover:bg-copper-deep"
             >
               {cta.audit.label}
             </Link>

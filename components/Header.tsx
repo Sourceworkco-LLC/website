@@ -3,7 +3,7 @@ import { Container } from "./Container";
 import { Lockup } from "./Lockup";
 import { cta, nav } from "@/content/site";
 
-const linkClass = "label text-obsidian/70 transition-colors hover:text-obsidian";
+const linkClass = "label text-obsidian/80 transition-colors hover:text-copper";
 
 /**
  * Header on Bone. No JavaScript: the nav wraps beneath the lockup on small
@@ -17,7 +17,7 @@ export function Header() {
   return (
     <header className="relative z-30 border-b rule bg-bone">
       <Container>
-        <div className="flex flex-col gap-4 py-5 lg:flex-row lg:items-center lg:justify-between lg:py-6">
+        <div className="flex flex-col gap-4 py-5 xl:flex-row xl:items-center xl:justify-between xl:py-6">
           <Lockup />
 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3 lg:gap-x-8">
@@ -41,7 +41,7 @@ export function Header() {
                             <li key={child.href}>
                               <Link
                                 href={child.href}
-                                className="label block px-5 py-2.5 text-obsidian/70 transition-colors hover:bg-obsidian hover:text-bone focus-visible:bg-obsidian focus-visible:text-bone"
+                                className="label block px-5 py-2.5 text-obsidian/80 transition-colors hover:text-copper focus-visible:text-copper"
                               >
                                 {child.label}
                               </Link>
@@ -57,7 +57,7 @@ export function Header() {
 
             <Link
               href={cta.audit.href}
-              className="label inline-flex min-h-11 items-center bg-obsidian px-5 py-3 text-bone transition-colors duration-200 hover:bg-evergreen"
+              className="label inline-flex min-h-11 items-center bg-copper px-5 py-3 text-bone transition-colors duration-200 hover:bg-copper-deep"
             >
               {cta.audit.label}
             </Link>

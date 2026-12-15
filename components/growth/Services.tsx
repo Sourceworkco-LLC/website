@@ -4,7 +4,7 @@ import { growthServices } from "@/content/site";
 /** What we do, as six cards in the order they matter to a local business. */
 export function Services() {
   return (
-    <section id="services" className="scroll-mt-6 bg-bone py-20 md:py-28" aria-label="Services">
+    <section id="services" className="scroll-mt-6 border-t rule bg-bone py-20 md:py-28" aria-label="Services">
       <Container>
         <p className="label text-stone-ink">Services</p>
         <h2 className="heading mt-5 max-w-3xl text-[clamp(1.875rem,4.5vw,3rem)]">
@@ -32,7 +32,7 @@ export function Services() {
               <p className="mt-4 text-obsidian/80">{service.body}</p>
               <ul className="mt-6 space-y-2 border-t rule pt-5">
                 {service.includes.map((item) => (
-                  <li key={item} className="flex gap-3 text-sm text-obsidian/75">
+                  <li key={item} className="flex gap-3 text-base text-obsidian/85">
                     <span aria-hidden="true" className="mt-[0.7em] block h-px w-3 shrink-0 bg-obsidian" />
                     {item}
                   </li>

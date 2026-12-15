@@ -30,7 +30,7 @@ export function CapabilityGrid() {
           </div>
           <Link
             href="/government/capabilities"
-            className="label text-obsidian underline underline-offset-4 transition-colors hover:text-evergreen"
+            className="label text-obsidian underline underline-offset-4 transition-colors hover:text-copper"
           >
             All capabilities
           </Link>

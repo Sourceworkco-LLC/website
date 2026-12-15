@@ -20,7 +20,7 @@ export function Audiences() {
               } ${index > 0 ? "md:pl-8" : ""}`}
             >
               <h3 className="heading text-2xl">{audience.title}</h3>
-              <p className="mt-4 text-obsidian/75">{audience.body}</p>
+              <p className="mt-4 text-obsidian/85">{audience.body}</p>
             </li>
           ))}
         </ul>

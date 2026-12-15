@@ -5,18 +5,20 @@ type Variant = "solid" | "outline";
 
 const styles: Record<Tone, Record<Variant, string>> = {
   light: {
-    solid: "bg-obsidian text-bone hover:bg-evergreen",
+    solid: "bg-copper text-bone hover:bg-copper-deep",
     outline: "border border-obsidian text-obsidian hover:bg-obsidian hover:text-bone",
   },
   dark: {
-    solid: "bg-bone text-obsidian hover:bg-stone",
+    solid: "bg-copper text-bone hover:bg-copper-deep",
     outline: "border border-bone/70 text-bone hover:bg-bone hover:text-obsidian",
   },
 };
 
 /**
  * The site's one button treatment: a hard-edged block of tracked uppercase
- * type. Movement is a color change on hover, nothing else.
+ * type. Movement is a color change on hover, nothing else. Primary (solid)
+ * buttons are Copper with Bone text on every surface; secondary buttons stay
+ * outlined.
  *
  * Renders a plain anchor for downloads and off-site destinations, and a
  * client-routed link for pages.

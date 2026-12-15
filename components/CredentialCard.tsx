@@ -64,7 +64,7 @@ export function CredentialCard() {
         <a
           href={cta.capabilities.href}
           download
-          className="label inline-flex min-h-12 items-center justify-center bg-obsidian px-8 py-4 text-bone transition-colors duration-200 hover:bg-evergreen"
+          className="label inline-flex min-h-12 items-center justify-center bg-copper px-8 py-4 text-bone transition-colors duration-200 hover:bg-copper-deep"
         >
           Download capability statement
         </a>
@@ -86,7 +86,7 @@ export function CredentialCard() {
           href={registration.verifyUrl}
           target="_blank"
           rel="noreferrer"
-          className="label shrink-0 text-obsidian underline underline-offset-4 transition-colors hover:text-evergreen"
+          className="label shrink-0 text-obsidian underline underline-offset-4 transition-colors hover:text-copper"
         >
           Verify on SAM.gov
         </a>
