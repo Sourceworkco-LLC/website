@@ -4,10 +4,14 @@ import { IntakeForm } from "./forms/IntakeForm";
 import { requirementFormShort } from "@/content/forms";
 import { cta, site } from "@/content/site";
 
-/** The primary conversion block. Four fields, one of them optional. */
+/** The government RFQ intake block, on /government. */
 export function HomeIntake() {
   return (
-    <section className="border-t rule bg-bone py-20 md:py-28" aria-label="Send us a requirement">
+    <section
+      id="rfq-intake"
+      className="scroll-mt-6 border-t rule bg-bone py-20 md:py-28"
+      aria-label="Send us a requirement"
+    >
       <Container>
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
@@ -27,14 +31,14 @@ export function HomeIntake() {
                 Need the full intake?{" "}
                 <Link
                   href={cta.rfq.href}
-                  className="text-obsidian underline underline-offset-4 hover:text-evergreen"
+                  className="text-obsidian underline underline-offset-4 hover:text-copper"
                 >
                   Add solicitation details
                 </Link>
                 , or{" "}
                 <a
                   href={cta.email.href}
-                  className="text-obsidian underline underline-offset-4 hover:text-evergreen"
+                  className="text-obsidian underline underline-offset-4 hover:text-copper"
                 >
                   email {site.email}
                 </a>

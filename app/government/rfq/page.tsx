@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
+import { GovernmentNav } from "@/components/GovernmentNav";
 import { Section, SectionLabel } from "@/components/Section";
 import { IntakeForm } from "@/components/forms/IntakeForm";
 import { PipelineLine } from "@/components/Pipeline";
@@ -10,15 +11,16 @@ const description =
   "Send Sourcework a requirement, solicitation, or RFQ. Attach the SOW, specifications, or drawings and we will confirm fit, sourcing path, and timeline.";
 
 export const metadata: Metadata = {
-  title: "Send us a requirement",
+  title: "Submit an RFQ",
   description,
-  alternates: { canonical: "/rfq" },
-  openGraph: { title: `Send us a requirement | ${site.name}`, description, url: "/rfq" },
+  alternates: { canonical: "/government/rfq" },
+  openGraph: { title: `Submit an RFQ | ${site.name}`, description, url: "/government/rfq" },
 };
 
 export default function RfqPage() {
   return (
     <>
+      <GovernmentNav current="/government/rfq" />
       <PageHero
         label="Requirement intake"
         title="Send us the solicitation."
@@ -76,7 +78,7 @@ export default function RfqPage() {
                 Prefer email? Send it to{" "}
                 <a
                   href={`mailto:${site.email}`}
-                  className="underline underline-offset-4 hover:text-evergreen"
+                  className="underline underline-offset-4 hover:text-copper"
                 >
                   {site.email}
                 </a>

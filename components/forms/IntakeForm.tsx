@@ -26,8 +26,11 @@ export function IntakeForm({
   submitLabel,
   successTitle = "Received.",
   successBody,
+  idPrefix,
 }: {
   formType: string;
+  /** Element id prefix for the fields. Defaults to the form type. */
+  idPrefix?: string;
   groups: FormGroup[];
   submitLabel: string;
   successTitle?: string;
@@ -111,25 +114,27 @@ export function IntakeForm({
 
   return (
     <form onSubmit={onSubmit} encType="multipart/form-data" className="space-y-12">
-      {/* Honeypot: hidden from people, tempting to bots. */}
-      <div aria-hidden="true" className="absolute left-[-9999px] h-px w-px overflow-hidden">
-        <label htmlFor={`${formType}-fax`}>Fax</label>
-        <input id={`${formType}-fax`} name="fax" type="text" tabIndex={-1} autoComplete="off" />
+      {/* Honeypot. Inside a display:none wrapper so browser autofill and
+          password managers skip it (they filled the old offscreen version,
+          which silently dropped real submissions). Simple bots still fill it. */}
+      <div hidden aria-hidden="true" style={{ display: "none" }}>
+        <input name="hp" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
       </div>
 
       {groups.map((group) => (
-        <fieldset key={group.legend} className="border-t rule pt-8">
-          <legend className="sr-only">{group.legend}</legend>
-          <p className="label text-stone-ink" aria-hidden="true">
+        <fieldset key={group.legend}>
+          {/* One visible legend per group. It used to render twice (a hidden
+              legend plus a visible copy), which duplicated the heading. */}
+          <legend className="label float-left w-full border-t rule pt-8 text-stone-ink">
             {group.legend}
-          </p>
+          </legend>
           {group.note ? (
-            <p className="measure mt-3 text-sm text-obsidian/70">{group.note}</p>
+            <p className="measure clear-both pt-3 text-sm text-obsidian/80">{group.note}</p>
           ) : null}
 
-          <div className="mt-8 grid gap-6 sm:grid-cols-2">
+          <div className="clear-both grid gap-6 pt-8 sm:grid-cols-2">
             {group.fields.map((field) => {
-              const id = `${formType}-${field.name}`;
+              const id = `${idPrefix ?? formType}-${field.name}`;
               return (
                 <div
                   key={field.name}
@@ -186,7 +191,7 @@ export function IntakeForm({
                   )}
 
                   {field.help ? (
-                    <p className="mt-2 text-sm text-obsidian/60">{field.help}</p>
+                    <p className="mt-2 text-sm text-obsidian/80">{field.help}</p>
                   ) : null}
                 </div>
               );
@@ -199,7 +204,7 @@ export function IntakeForm({
         <button
           type="submit"
           disabled={state === "sending"}
-          className="label inline-flex min-h-12 items-center bg-obsidian px-8 py-4 text-bone transition-colors duration-200 hover:bg-evergreen disabled:opacity-60"
+          className="label inline-flex min-h-12 items-center bg-copper px-8 py-4 text-bone transition-colors duration-200 hover:bg-copper-deep disabled:opacity-60"
         >
           {state === "sending" ? "Sending" : submitLabel}
         </button>

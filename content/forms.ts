@@ -229,59 +229,24 @@ export const contactForm: FormGroup[] = [
 ];
 
 /**
- * AI services intake, for /ai-services.
- *
- * Shorter than the requirement intake on purpose: a shop owner asking for the
- * free audit should be done in under a minute. Business type and interest are
- * selects so the reply can be prepared before anyone writes back.
+ * Free audit request. The home page conversion path for the growth services.
+ * Five fields, delivered to ryan@sourceworkco.com. The plan buttons in the
+ * Plans section prefill `help` with the plan name.
  */
-export const aiServicesForm: FormGroup[] = [
+export const auditForm: FormGroup[] = [
   {
-    legend: "Your business",
+    legend: "Your Free Visibility Audit",
     fields: [
       { name: "name", label: "Name", type: "text", required: true, half: true, autoComplete: "name" },
-      { name: "company", label: "Business name", type: "text", required: true, half: true, autoComplete: "organization" },
+      { name: "business", label: "Business", type: "text", required: true, half: true, autoComplete: "organization" },
+      { name: "website", label: "Website", type: "url", half: true, autoComplete: "url", help: "Leave blank if you do not have one yet." },
       { name: "email", label: "Email", type: "email", required: true, half: true, autoComplete: "email" },
       {
-        name: "businessType",
-        label: "Business type",
-        type: "select",
-        half: true,
-        options: [
-          "HVAC",
-          "Plumbing",
-          "Roofing",
-          "Med spa",
-          "Dental or ortho",
-          "Remodeling",
-          "Other local service",
-        ],
-      },
-      { name: "website", label: "Website", type: "url", half: true, autoComplete: "url" },
-      {
-        name: "interest",
-        label: "I am interested in",
-        type: "select",
-        half: true,
-        options: [
-          "Free 5 minute AI audit",
-          "Starter: Never Miss a Lead",
-          "Growth: Follow-Up Machine",
-          "Partner: Done-For-You Content",
-          "Not sure yet, send the audit first",
-        ],
-      },
-    ],
-  },
-  {
-    legend: "Your message",
-    fields: [
-      {
-        name: "message",
-        label: "What should we know?",
+        name: "help",
+        label: "What you want help with",
         type: "textarea",
         rows: 5,
-        help: "Example: We miss a lot of calls after 5 pm and our estimates go quiet. Send the audit when ready.",
+        help: "A new site, showing up on Google, more reviews, missed calls, or all of it.",
       },
     ],
   },

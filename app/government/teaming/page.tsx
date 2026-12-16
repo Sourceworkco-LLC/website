@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/PageHero";
+import { GovernmentNav } from "@/components/GovernmentNav";
 import { Section, SectionLabel } from "@/components/Section";
 import { IntakeForm } from "@/components/forms/IntakeForm";
 import { teamingForm } from "@/content/forms";
@@ -9,15 +10,16 @@ const description =
   "Teaming and subcontract inquiries. Where Sourcework contributes on a prime's scope: procurement, supplier identification, fulfillment, technology sourcing, and logistics coordination.";
 
 export const metadata: Metadata = {
-  title: "Teaming",
+  title: "Government Teaming and Subcontracting",
   description,
-  alternates: { canonical: "/teaming" },
-  openGraph: { title: `Teaming | ${site.name}`, description, url: "/teaming" },
+  alternates: { canonical: "/government/teaming" },
+  openGraph: { title: `Government Teaming and Subcontracting | ${site.name}`, description, url: "/government/teaming" },
 };
 
 export default function TeamingPage() {
   return (
     <>
+      <GovernmentNav current="/government/teaming" />
       <PageHero
         label="Teaming"
         title="Discuss teaming."

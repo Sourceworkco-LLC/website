@@ -45,7 +45,7 @@ export function CredentialStrip() {
 
           <Link
             href={cta.reference.href}
-            className="label shrink-0 text-obsidian underline underline-offset-4 transition-colors hover:text-evergreen"
+            className="label shrink-0 text-obsidian underline underline-offset-4 transition-colors hover:text-copper"
           >
             {cta.reference.label}
           </Link>

@@ -35,34 +35,268 @@ export const site = {
   contactTitle: "Founder",
   /** Primary brand line. The one thing to remember. */
   brandLine: "The work behind the work.",
-  /** Secondary, and still true. Footer, collateral, campaigns. */
+  /** Government line. Shown on /government only. */
   tagline: "Complex Requirements. Real Outcomes.",
   belief: "Capability already exists. We find it and put it to work.",
+  /** Sitewide description: the local growth offering leads. */
   description:
+    "Websites, Google presence, reviews, and after-hours booking for local practices and service businesses in Middle Tennessee.",
+  /** The original procurement description, used on /government. */
+  governmentDescription:
     "The equipment, people, technology and freight behind a finished job rarely come from one place. Sourcework finds the capability, builds the commercial path, and puts it to work.",
+  region: "Middle Tennessee",
 } as const;
 
-export const nav = [
-  { href: "/solutions", label: "Solutions" },
-  { href: "/government", label: "Government" },
-  { href: "/suppliers", label: "Suppliers" },
-  { href: "/teaming", label: "Teaming" },
-  { href: "/ai-services", label: "AI Services" },
-  { href: "/about", label: "About" },
+/** Government section pages. Nested under Government in the header. */
+export const governmentNav = [
+  { href: "/government", label: "Overview" },
+  { href: "/government/capabilities", label: "Capabilities" },
+  { href: "/government/rfq", label: "Submit an RFQ" },
+  { href: "/government/suppliers", label: "Suppliers" },
+  { href: "/government/teaming", label: "Teaming" },
 ] as const;
+
+export type NavItem = {
+  href: string;
+  label: string;
+  children?: readonly { href: string; label: string }[];
+};
+
+/** Home anchors in page order. */
+export const nav: readonly NavItem[] = [
+  { href: "/#services", label: "Services" },
+  { href: "/#ai-search", label: "AI Search" },
+  { href: "/#results", label: "Results" },
+  { href: "/#how-it-works", label: "How It Works" },
+  { href: "/#plans", label: "Plans" },
+  { href: "/government", label: "Government", children: governmentNav },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+];
 
 /** Procurement-specific calls to action. No vague conversation starters. */
 export const cta = {
-  requirement: { label: "Send us a requirement", href: "/rfq" },
-  rfq: { label: "Submit an RFQ", href: "/rfq" },
+  audit: { label: "Request a free audit", href: "/#audit" },
+  howItWorks: { label: "See how it works", href: "/#how-it-works" },
+  requirement: { label: "Send us a requirement", href: "/government/rfq" },
+  rfq: { label: "Submit an RFQ", href: "/government/rfq" },
   capabilities: { label: "Download capabilities", href: "/capability-statement.pdf" },
-  supplier: { label: "Become a Sourcework supplier", href: "/suppliers" },
-  teaming: { label: "Discuss teaming", href: "/teaming" },
-  reference: { label: "View government profile", href: "/government" },
-  explore: { label: "Explore capabilities", href: "/solutions" },
+  supplier: { label: "Become a Sourcework supplier", href: "/government/suppliers" },
+  teaming: { label: "Discuss teaming", href: "/government/teaming" },
+  reference: { label: "View government profile", href: "/government#registration" },
+  explore: { label: "Explore capabilities", href: "/government/capabilities" },
   email: { label: "Email Sourcework", href: "mailto:ryan@sourceworkco.com" },
-  aiAudit: { label: "Get a free AI audit", href: "/ai-services#contact" },
 } as const;
+
+/* ---------------------------------------------------------------------------
+   Local growth services. The main offering, and the home page.
+
+   Copy rules for this block: no testimonials, client names, or logos; no
+   HIPAA or compliance claims; no phone number; no em dashes. Prices appear in
+   the Plans section only, as monthly "from" prices. Setup fees are never
+   published: they are quoted after the free audit.
+--------------------------------------------------------------------------- */
+
+export const growthHero = {
+  label: "Local growth for Middle Tennessee",
+  title: ["Get found.", "Get chosen.", "Get booked."],
+  subhead:
+    "More calls and bookings from Google and AI search, without managing any of it yourself.",
+  reassurance: "Free audit. No obligation. A reply from a real person.",
+} as const;
+
+export const faqs = [
+  {
+    q: "Do I have to switch website platforms?",
+    a: "No. We work in Squarespace, Wix, WordPress, Shopify, and custom sites. We only recommend a rebuild when the current site is holding you back.",
+  },
+  { q: "Who owns the website and content?", a: "You do. Everything we build is yours." },
+  { q: "Is there a contract?", a: "Three months to start, then month to month." },
+  {
+    q: "How soon will I see results?",
+    a: "Fixes show within weeks. Search and AI visibility build over three to six months.",
+  },
+  {
+    q: "Do you work with medical practices?",
+    a: "Yes. You approve all clinical copy before anything is published.",
+  },
+  {
+    q: "What does the Free Visibility Audit include?",
+    a: "A one-page scorecard covering your website, Google presence, and reviews, with the first fixes ranked.",
+  },
+] as const;
+
+/** About page: who you work with. Headshot shows when /public/images/ryan.jpg exists. */
+export const founder = {
+  heading: "Who you work with",
+  body: "Sourcework is run by Ryan Boggs in Nashville. He has spent more than a decade building a local service business that runs on referrals and search, and Sourcework applies the same playbook for other owners.",
+  headshot: "ryan.jpg",
+} as const;
+
+export const growthServices = [
+  {
+    slug: "website",
+    title: "Website build and care",
+    body: "Fast, modern sites with ongoing updates handled for you.",
+    includes: ["Website fixes and service pages", "Small site edits handled for you", "Full custom rebuild when needed"],
+  },
+  {
+    slug: "google",
+    title: "Google Business Profile and local search",
+    body: "Show up when nearby customers search.",
+    includes: ["Google Business Profile setup", "Weekly Google Business posts", "Directory listings"],
+  },
+  {
+    slug: "ai-search",
+    title: "AI search visibility",
+    body: "Be the answer when people ask ChatGPT or Google AI.",
+    includes: ["New search and AI answer pages every month", "Monthly visibility report"],
+  },
+  {
+    slug: "reviews",
+    title: "Reviews",
+    body: "A simple system to earn more reviews and respond to them.",
+    includes: ["Review request system", "Drafted review replies"],
+  },
+  {
+    slug: "after-hours",
+    title: "After-hours call and booking capture",
+    body: "Missed calls become booked appointments.",
+    includes: ["Missed-call text back", "Calls answered and routed after hours"],
+  },
+  {
+    slug: "social",
+    title: "Social content support",
+    body: "Posts and short videos that keep your business visible between visits.",
+    includes: ["12 posts and 4 short videos a month", "Quarterly photo and video session"],
+    optional: true,
+  },
+] as const;
+
+export const growthSteps = [
+  {
+    step: "01",
+    title: "Free Visibility Audit",
+    body: "We review your site, Google presence, and reviews.",
+  },
+  {
+    step: "02",
+    title: "Foundation",
+    body: "A one-time build that fixes the gaps.",
+  },
+  {
+    step: "03",
+    title: "Monthly plan",
+    body: "Ongoing updates, content, and reporting.",
+  },
+] as const;
+
+/**
+ * Monthly plans. "From" prices only. Setup is never shown here: it is quoted
+ * after the free audit. The middle plan is the recommended one.
+ */
+export const plans = [
+  {
+    slug: "found",
+    name: "Found",
+    price: 500,
+    summary: "For getting the basics right.",
+    features: [
+      "Website fixes and up to 8 service pages",
+      "Google Business Profile setup",
+      "Directory listings",
+      "Review request system",
+      "2 site edits a month",
+      "Monthly report",
+    ],
+  },
+  {
+    slug: "chosen",
+    name: "Chosen",
+    price: 1250,
+    summary: "For growing steadily in search and AI answers.",
+    recommended: true,
+    features: [
+      "Everything in Found",
+      "Up to 12 service pages",
+      "4 new search and AI answer pages a month",
+      "Weekly Google Business posts",
+      "Drafted review replies",
+      "Missed-call text back",
+      "Unlimited small site edits",
+    ],
+  },
+  {
+    slug: "booked",
+    name: "Booked",
+    price: 4500,
+    summary: "For owners who want it all handled.",
+    features: [
+      "Everything in Chosen",
+      "Full custom website rebuild",
+      "8 new answer pages a month",
+      "After-hours call and booking capture",
+      "Social content: 12 posts and 4 short videos a month",
+      "Google Ads and Local Services Ads management (ad spend separate)",
+      "Quarterly photo and video session",
+      "Same-day priority edits",
+    ],
+  },
+] as const;
+
+/** The band under the plan cards, for work outside the three plans. No price. */
+export const customPlan = {
+  slug: "custom",
+  name: "Custom",
+  label: "Custom",
+  heading: "Need something that is not on the list?",
+  body: "AI assistants and automations, CRM setup, booking and intake integrations, multi-location rollouts, a one-time AI Search Report, and other one-time projects. Tell us what you need and we will scope it and quote it.",
+  action: "Request a custom quote",
+  prefill: "I am interested in a custom project.",
+} as const;
+
+export const plansNote =
+  "One-time setup is quoted after your free audit. Three-month minimum, then month to month.";
+
+/** The AI search band. */
+export const aiSearch = {
+  label: "AI search",
+  heading: "Be the business ChatGPT recommends.",
+  body: "More people now ask AI where to go instead of scrolling search results. We structure your site so ChatGPT, Google AI, and Perplexity can read it, trust it, and name you.",
+  points: [
+    "Clear answers to the questions customers ask.",
+    "Structured data AI tools can read.",
+    "Monthly tracking of how AI describes your business.",
+  ],
+} as const;
+
+export const caseStudy = {
+  label: "Results",
+  title: "Our own proof.",
+  /** Browser-framed screenshot. The slot hides until this file exists. */
+  screenshot: "case-study.png",
+  body: "We rebuilt a Middle Tennessee real estate site for search and AI visibility. In its first three weeks it brought in three organic inquiries: two buyers searching up to $3.5M and a listing opportunity near $2.8M. Some of them found the site through ChatGPT.",
+  facts: [
+    { value: "3 inquiries", label: "First 3 weeks" },
+    { value: "$3.5M", label: "Top buyer budget" },
+    { value: "ChatGPT", label: "Among the sources" },
+  ],
+} as const;
+
+export const audiences = [
+  {
+    title: "Medical and wellness practices",
+    body: "Dermatology, dental, chiropractic, physical therapy, med spa, and wellness clinics.",
+  },
+  {
+    title: "Home service companies",
+    body: "HVAC, plumbing, electrical, roofing, cleaning, and landscaping.",
+  },
+  {
+    title: "Builders and contractors",
+    body: "Custom builders, remodelers, and specialty trades.",
+  },
+] as const;
 
 /**
  * Federal registration, verified against the SAM.gov record. Update the
@@ -111,8 +345,7 @@ export const quickReference = [
  * What Sourcework sources and coordinates.
  *
  * `blurb` is the single sentence used on the home grid. `detail` and `items`
- * belong to /solutions. Government procurement is the current primary market,
- * but these categories are written to outlive it.
+ * belong to /government/capabilities.
  */
 export const capabilities = [
   {
@@ -254,28 +487,6 @@ export const principles = [
   },
 ] as const;
 
-/** The three audiences the site routes, and where each one goes. */
-export const pathways = [
-  {
-    audience: "Government buyers",
-    title: "Send us a requirement",
-    body: "Contracting officers, contract specialists, and purchasing agents. Send the solicitation or the line items and we take the analysis from there.",
-    action: cta.requirement,
-  },
-  {
-    audience: "Manufacturers and distributors",
-    title: "Become a supplier",
-    body: "We qualify sources against live requirements. Register your products, coverage, and the brands you are authorized to sell.",
-    action: cta.supplier,
-  },
-  {
-    audience: "Prime contractors",
-    title: "Discuss teaming",
-    body: "Procurement, commercial supplier identification, product fulfillment, technology sourcing, and logistics coordination on scope you already hold.",
-    action: cta.teaming,
-  },
-] as const;
-
 /** Where Sourcework contributes on a prime's scope. */
 export const teamingRoles = [
   "Procurement and requirement analysis",
@@ -323,12 +534,4 @@ export const howWeBuy = [
     title: "One named point of contact",
     body: "Quotes, revisions, and purchase orders come from one person at Sourcework, not a shared inbox that nobody owns.",
   },
-] as const;
-
-export const values = [
-  "People",
-  "Technology",
-  "Partnerships",
-  "Execution",
-  "Results",
 ] as const;

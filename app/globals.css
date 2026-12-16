@@ -9,12 +9,20 @@
   --color-evergreen: #2d3834; /* brand surfaces: capabilities band, footer */
   --color-stone: #a7a299; /* hairline rules, and muted text on dark */
   /* Stone darkened to the same hue. Stone itself reads at 2.3:1 on Bone,
-     which fails AA, so small muted text on light surfaces uses this. */
-  --color-stone-ink: #6e6a62;
+     which fails AA, so small muted text on light surfaces uses this.
+     6.7:1 on Bone. */
+  --color-stone-ink: #58544d;
   --color-bone: #f4f2ec; /* light backgrounds, and all text on dark */
   /* The one signal color on the site: SAM.gov registration status. Used on
      the status square and its label, nowhere else. 5.5:1 on Bone. */
   --color-active: #3e6b4a;
+  /* The one accent. Copper, used ONLY for primary buttons, the Recommended
+     tag, and link hover on light surfaces. Bone on Copper is 5.3:1 (AA), and
+     Copper text on Bone is 5.3:1. Copper fails on Evergreen (2.1:1), so links
+     on dark surfaces hover to Bone instead. Do not use it anywhere else. */
+  --color-copper: #9c4f1f;
+  /* Primary button hover. Bone on it is 6.6:1. */
+  --color-copper-deep: #86431a;
 
   --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -90,7 +98,7 @@ body {
 .label {
   font-family: var(--font-display);
   font-weight: 500;
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   line-height: 1.4;
   letter-spacing: 0.1em;
   text-transform: uppercase;

@@ -1,30 +1,55 @@
 import type { Metadata } from "next";
-import { PageHero } from "@/components/PageHero";
+import { HeroCinematic } from "@/components/HeroCinematic";
+import { CredentialStrip } from "@/components/CredentialStrip";
+import { CapabilityGrid } from "@/components/CapabilityGrid";
+import { BrandMoment } from "@/components/BrandMoment";
+import { ProcessSequence } from "@/components/ProcessSequence";
+import { ImageBreak } from "@/components/ImageBreak";
+import { Principles } from "@/components/Principles";
+import { HomeIntake } from "@/components/HomeIntake";
+import { GovernmentNav } from "@/components/GovernmentNav";
 import { Section, SectionLabel } from "@/components/Section";
 import { CredentialCard } from "@/components/CredentialCard";
 import { QuickReference } from "@/components/QuickReference";
-import { ClosingCTA } from "@/components/ClosingCTA";
-import { cta, engagement, registration, vehicles, site } from "@/content/site";
+import { engagement, registration, vehicles, site } from "@/content/site";
 
-const description = `Sourcework LLC is an active SAM.gov registered small business. UEI ${registration.uei}, CAGE ${registration.cage}, Nashville, Tennessee, nationwide service. Capability statement, codes, and how to submit an RFQ.`;
+const title = `Government Contracting | ${site.tagline}`;
+const description = `Sourcework LLC is an active SAM.gov registered small business. UEI ${registration.uei}, CAGE ${registration.cage}, Nashville, Tennessee, nationwide service. Capabilities, capability statement, and RFQ intake.`;
 
 export const metadata: Metadata = {
-  title: "Government",
+  title,
   description,
   alternates: { canonical: "/government" },
-  openGraph: { title: `Government | ${site.name}`, description, url: "/government" },
+  openGraph: { title: `${title} | ${site.name}`, description, url: "/government" },
+  twitter: { title: `${title} | ${site.name}`, description },
 };
 
+/**
+ * Government contracting. Everything that used to be the home page, plus the
+ * contracting officer reference, in one section of its own.
+ */
 export default function GovernmentPage() {
   return (
     <>
-      <PageHero
-        label="Government"
-        title="Registered, and ready to quote."
-        intro="Everything a contracting officer needs to verify Sourcework and send us work, on one page."
-      />
+      <GovernmentNav current="/government" />
+      <HeroCinematic />
+      <CredentialStrip />
+      <CapabilityGrid />
+      <BrandMoment />
+      <ProcessSequence />
+      <ImageBreak slot="breakTerminal" statement="The right capability. Wherever it lives." />
 
-      <Section label="Registration">
+      <Section id="registration" className="scroll-mt-6" label="Registration">
+        <SectionLabel>Registration</SectionLabel>
+        <h2 className="heading mt-6 max-w-3xl text-[clamp(1.875rem,4.5vw,3rem)]">
+          Registered, and ready to quote.
+        </h2>
+        <p className="measure mt-6 mb-12 text-obsidian/85">
+          Sourcework LLC is registered in Tennessee and active in SAM.gov for
+          all awards, UEI {registration.uei}, CAGE {registration.cage}. We hold
+          no socioeconomic certifications, no contract vehicles, and no federal
+          past performance to date.
+        </p>
         <CredentialCard />
       </Section>
 
@@ -96,11 +121,8 @@ export default function GovernmentPage() {
         </div>
       </Section>
 
-      <ClosingCTA
-        heading="Have a requirement out for quote?"
-        body="Send the solicitation number or the line items. You will get a direct answer on fit, timeline, and pricing approach, and a clear no if we are not the right party."
-        primary={cta.rfq}
-      />
+      <Principles />
+      <HomeIntake />
     </>
   );
 }

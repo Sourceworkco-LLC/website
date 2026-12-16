@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { site } from "@/content/site";
 import {
-  aiServicesForm,
+  auditForm,
   contactForm,
   requirementForm,
   supplierForm,
@@ -13,7 +13,7 @@ export const runtime = "nodejs";
 
 /** Human labels for the email body, taken from the form schemas. */
 const labels = new Map<string, string>(
-  [...requirementForm, ...supplierForm, ...teamingForm, ...contactForm, ...aiServicesForm]
+  [...requirementForm, ...supplierForm, ...teamingForm, ...contactForm, ...auditForm]
     .flatMap((group) => group.fields)
     .map((field) => [field.name, field.label]),
 );
@@ -23,7 +23,7 @@ const subjects: Record<string, string> = {
   supplier: "Supplier registration",
   teaming: "Teaming inquiry",
   contact: "General inquiry",
-  "ai-services": "AI services",
+  audit: "Free audit request",
 };
 
 const looksLikeEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
@@ -46,14 +46,14 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, reason: "invalid" }, { status: 400 });
   }
 
-  // Honeypot. Answer as though it went through.
-  if (String(form.get("fax") ?? "").trim()) {
-    return NextResponse.json({ ok: true });
-  }
+  // Honeypot. A filled trap field marks the message as likely spam, but it is
+  // still delivered (flagged in the subject) so a real lead is never lost to
+  // browser autofill.
+  const trapped = Boolean(String(form.get("hp") ?? "").trim());
 
   const formType = String(form.get("formType") ?? "contact");
   const pageUrl = String(form.get("pageUrl") ?? "");
-  const skip = new Set(["fax", "formType", "pageUrl"]);
+  const skip = new Set(["hp", "formType", "pageUrl"]);
 
   const fields: [string, string][] = [];
   const files: File[] = [];
@@ -86,7 +86,7 @@ export async function POST(request: Request) {
   }
 
   const who = fields.find(([label]) => label === "Company")?.[1]
-    ?? fields.find(([label]) => label === "Business name")?.[1]
+    ?? fields.find(([label]) => label === "Business")?.[1]
     ?? fields.find(([label]) => label === "Agency or organization")?.[1]
     ?? fields.find(([label]) => label === "Name")?.[1]
     ?? email;
@@ -99,8 +99,22 @@ export async function POST(request: Request) {
     .filter(Boolean)
     .join("\n");
 
+  // Context for every delivery log line. Names which variables are present,
+  // never their values.
+  const env = process.env.VERCEL_ENV ?? "local";
+  const config = {
+    env,
+    formType,
+    hasApiKey: Boolean(process.env.RESEND_API_KEY),
+    hasFrom: Boolean(process.env.CONTACT_FROM_EMAIL),
+    hasNotify: Boolean(process.env.CONTACT_NOTIFY_EMAIL),
+    trapped,
+  };
+
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
+    // Visible in Vercel runtime logs. The visitor is offered a mailto fallback.
+    console.error("INTAKE DELIVERY FAILED: RESEND_API_KEY is not set", config, body);
     return NextResponse.json({ ok: false, reason: "unconfigured" }, { status: 200 });
   }
 
@@ -122,21 +136,28 @@ export async function POST(request: Request) {
         from: `Sourcework Website <${process.env.CONTACT_FROM_EMAIL || "onboarding@resend.dev"}>`,
         to: [process.env.CONTACT_NOTIFY_EMAIL || site.email],
         reply_to: email,
-        subject: `${subjects[formType] ?? "Website inquiry"}: ${who}`,
+        subject: `${trapped ? "[Possible spam] " : ""}${subjects[formType] ?? "Website inquiry"}: ${who}`,
         text: body,
         ...(attachments.length ? { attachments } : {}),
       }),
     });
 
     if (!response.ok) {
-      // Log the whole submission so it is recoverable from the deploy logs.
-      console.error("INTAKE DELIVERY FAILED", await response.text(), body);
+      // The provider's own status and error message, plus the whole
+      // submission so it is recoverable from the deploy logs.
+      console.error(
+        `INTAKE DELIVERY FAILED: Resend answered ${response.status}`,
+        await response.text(),
+        config,
+        body,
+      );
       return NextResponse.json({ ok: false, reason: "failed" }, { status: 502 });
     }
   } catch (error) {
-    console.error("INTAKE DELIVERY FAILED", error, body);
+    console.error("INTAKE DELIVERY FAILED: request to Resend threw", error, config, body);
     return NextResponse.json({ ok: false, reason: "failed" }, { status: 502 });
   }
 
+  console.log("INTAKE DELIVERED", config);
   return NextResponse.json({ ok: true });
 }
