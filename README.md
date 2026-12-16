@@ -200,8 +200,10 @@ delivers by email through Resend.
   forwarding a solicitation at 4:55pm is not stopped by a form.
 - With no `RESEND_API_KEY`, the route answers `{ ok: false, reason: "unconfigured" }`
   and the form offers a `mailto:` compose window pre-filled with what was typed.
-- A hidden, unlabeled `hp` honeypot field silently accepts and discards bot
-  traffic. It has no visible label, so it never shows as a stray line.
+- A hidden `hp` honeypot field sits in a `display: none` wrapper so browser
+  autofill skips it. When it is filled the message is still delivered, with
+  "[Possible spam]" at the start of the subject, so a real lead is never lost.
+  Each successful send logs `INTAKE DELIVERED` with the config flags.
 - The Plans buttons link to `/?plan=<name>#audit`; `components/growth/AuditPrefill.tsx`
   writes the plan name into "What you want help with".
 - Delivery failures log the whole submission so nothing is lost. Every

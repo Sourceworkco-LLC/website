@@ -114,17 +114,12 @@ export function IntakeForm({
 
   return (
     <form onSubmit={onSubmit} encType="multipart/form-data" className="space-y-12">
-      {/* Honeypot: no label and no visible line, invisible to people and to
-          reader views, still filled in by bots. */}
-      <input
-        name="hp"
-        type="text"
-        tabIndex={-1}
-        autoComplete="off"
-        aria-hidden="true"
-        className="absolute left-[-9999px] h-px w-px overflow-hidden opacity-0"
-        style={{ position: "absolute", left: "-9999px" }}
-      />
+      {/* Honeypot. Inside a display:none wrapper so browser autofill and
+          password managers skip it (they filled the old offscreen version,
+          which silently dropped real submissions). Simple bots still fill it. */}
+      <div hidden aria-hidden="true" style={{ display: "none" }}>
+        <input name="hp" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
+      </div>
 
       {groups.map((group) => (
         <fieldset key={group.legend}>

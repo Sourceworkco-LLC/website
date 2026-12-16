@@ -46,10 +46,10 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, reason: "invalid" }, { status: 400 });
   }
 
-  // Honeypot. Answer as though it went through.
-  if (String(form.get("hp") ?? "").trim()) {
-    return NextResponse.json({ ok: true });
-  }
+  // Honeypot. A filled trap field marks the message as likely spam, but it is
+  // still delivered (flagged in the subject) so a real lead is never lost to
+  // browser autofill.
+  const trapped = Boolean(String(form.get("hp") ?? "").trim());
 
   const formType = String(form.get("formType") ?? "contact");
   const pageUrl = String(form.get("pageUrl") ?? "");
@@ -108,6 +108,7 @@ export async function POST(request: Request) {
     hasApiKey: Boolean(process.env.RESEND_API_KEY),
     hasFrom: Boolean(process.env.CONTACT_FROM_EMAIL),
     hasNotify: Boolean(process.env.CONTACT_NOTIFY_EMAIL),
+    trapped,
   };
 
   const apiKey = process.env.RESEND_API_KEY;
@@ -135,7 +136,7 @@ export async function POST(request: Request) {
         from: `Sourcework Website <${process.env.CONTACT_FROM_EMAIL || "onboarding@resend.dev"}>`,
         to: [process.env.CONTACT_NOTIFY_EMAIL || site.email],
         reply_to: email,
-        subject: `${subjects[formType] ?? "Website inquiry"}: ${who}`,
+        subject: `${trapped ? "[Possible spam] " : ""}${subjects[formType] ?? "Website inquiry"}: ${who}`,
         text: body,
         ...(attachments.length ? { attachments } : {}),
       }),
@@ -157,5 +158,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, reason: "failed" }, { status: 502 });
   }
 
+  console.log("INTAKE DELIVERED", config);
   return NextResponse.json({ ok: true });
 }
