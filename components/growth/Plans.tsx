@@ -1,6 +1,6 @@
 import { Container } from "../Container";
 import { PlanButton } from "./PlanButton";
-import { cta, customPlan, plans, plansNote } from "@/content/site";
+import { addOns, cta, customPlan, plans, plansNote } from "@/content/site";
 
 const price = new Intl.NumberFormat("en-US", {
   style: "currency",
@@ -9,8 +9,9 @@ const price = new Intl.NumberFormat("en-US", {
 });
 
 /**
- * Monthly plans. The only place on the site that shows a price, and only as a
- * monthly "from" figure. Setup is quoted after the audit and never shown.
+ * Monthly plans and add-ons. The only place on the site that shows a price:
+ * monthly "from" figures on the plans, fixed prices on the add-ons. Setup is
+ * quoted after the audit and never shown.
  */
 export function Plans() {
   return (
@@ -87,6 +88,28 @@ export function Plans() {
             );
           })}
         </ul>
+
+        {/* Add-ons: full width, bordered, available on any plan. */}
+        <div className="mt-5 border border-obsidian/45 p-6 md:p-10">
+          <p className="label text-stone-ink">{addOns.label}</p>
+          <h3 className="heading mt-5 text-[clamp(1.5rem,3vw,2.25rem)]">{addOns.heading}</h3>
+          <ul className="rule mt-8 grid border-t lg:grid-cols-2 lg:gap-x-12">
+            {addOns.items.map((item) => (
+              <li
+                key={item.name}
+                className="rule flex items-baseline justify-between gap-6 border-b py-4"
+              >
+                <span className="text-obsidian/85">
+                  {item.name}
+                  {"detail" in item ? (
+                    <span className="block text-sm text-obsidian/70">{item.detail}</span>
+                  ) : null}
+                </span>
+                <span className="shrink-0 text-right font-medium text-obsidian">{item.price}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
 
         {/* Custom work: full width, Obsidian, no price. */}
         <div className="mt-5 bg-obsidian p-6 text-bone md:p-10">

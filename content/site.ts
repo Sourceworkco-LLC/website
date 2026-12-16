@@ -93,8 +93,9 @@ export const cta = {
 
    Copy rules for this block: no testimonials, client names, or logos; no
    HIPAA or compliance claims; no phone number; no em dashes. Prices appear in
-   the Plans section only, as monthly "from" prices. Setup fees are never
-   published: they are quoted after the free audit.
+   the Plans section only: monthly "from" prices on the plans, and fixed prices
+   on the add-ons. Setup fees are never published: they are quoted after the
+   free audit.
 --------------------------------------------------------------------------- */
 
 export const growthHero = {
@@ -168,7 +169,7 @@ export const growthServices = [
     slug: "social",
     title: "Social content support",
     body: "Posts and short videos that keep your business visible between visits.",
-    includes: ["12 posts and 4 short videos a month", "Quarterly photo and video session"],
+    includes: ["Posts and short videos every month", "Photo and video sessions on request"],
     optional: true,
   },
 ] as const;
@@ -213,7 +214,7 @@ export const plans = [
   {
     slug: "chosen",
     name: "Chosen",
-    price: 1250,
+    price: 1500,
     summary: "For growing steadily in search and AI answers.",
     recommended: true,
     features: [
@@ -223,26 +224,49 @@ export const plans = [
       "Weekly Google Business posts",
       "Drafted review replies",
       "Missed-call text back",
-      "Unlimited small site edits",
+      "Lead inbox: every call, form, and text in one place",
+      "Quick site edits, 15 minutes or less each",
     ],
   },
   {
     slug: "booked",
     name: "Booked",
-    price: 4500,
-    summary: "For owners who want it all handled.",
+    price: 3000,
+    summary: "For owners who want every lead answered.",
     features: [
       "Everything in Chosen",
-      "Full custom website rebuild",
       "8 new answer pages a month",
       "After-hours call and booking capture",
+      "Instant text reply to every new lead",
+      "Automatic follow-up for leads that go quiet",
       "Social content: 12 posts and 4 short videos a month",
-      "Google Ads and Local Services Ads management (ad spend separate)",
-      "Quarterly photo and video session",
       "Same-day priority edits",
     ],
   },
 ] as const;
+
+/**
+ * Add-ons. Available on any plan. Shown under the plan cards with a fixed
+ * price, or "Quoted" when the work depends on scope.
+ */
+export const addOns = {
+  label: "Add-ons",
+  heading: "Add to any plan.",
+  items: [
+    { name: "Social content", detail: "8 posts and 2 short videos a month", price: "$600/mo" },
+    {
+      name: "Google Ads and Local Services Ads management",
+      detail: "Ad spend separate",
+      price: "$750/mo",
+    },
+    { name: "Email newsletter and text campaigns", price: "$400/mo" },
+    { name: "Website chat with instant lead reply", price: "$300/mo" },
+    { name: "Past customer win-back campaign", price: "$750 one time" },
+    { name: "Extra city or service pages", price: "$250 each" },
+    { name: "Full website rebuild", price: "Quoted after your audit" },
+    { name: "Photo and video session", price: "Quoted per shoot" },
+  ],
+} as const;
 
 /** The band under the plan cards, for work outside the three plans. No price. */
 export const customPlan = {
@@ -256,7 +280,7 @@ export const customPlan = {
 } as const;
 
 export const plansNote =
-  "One-time setup is quoted after your free audit. Three-month minimum, then month to month.";
+  "One-time setup is quoted after your free audit. Three-month minimum, then month to month. Text, call, and email usage is billed at cost.";
 
 /** The AI search band. */
 export const aiSearch = {
